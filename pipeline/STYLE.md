@@ -54,3 +54,6 @@ Signature items to feature: Maria's Morning Glow overnight oats, Ivan's Morning 
 
 ## Music
 Use pipeline/music_track.mp3 (ElevenLabs Music, approved by the owner): convert it to music_track.wav (44.1 kHz mono) next to mix.py and mix.py uses it automatically instead of the synth (looped/trimmed to the video, fade out). Keep the pops/dings/whoosh SFX on top.
+
+## Current goal (owner, Dec 2026): INFORM, not sell
+For now the videos are educational. No promos, discounts, order deadlines or hard-sell lines. Keep the meal-prep payoff short and the brand end card (logo + fitfastfood.us), and add a soft "Follow for more Label Decoders" on screen. Sales-focused marketing will come later.
