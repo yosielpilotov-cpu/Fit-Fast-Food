@@ -51,3 +51,6 @@ CANNOT say:
 - Pick-up or delivery (for now).
 - Anything against nonstick/Teflon grills (we use griddles).
 Signature items to feature: Maria's Morning Glow overnight oats, Ivan's Morning Bulk, Greek Gains yogurt bowl, Power Blend / Banana Beast / Tropical Lift smoothies, Poke & Go bowl (tuna, beef tenderloin or chicken), Raw Avocado Toast (raw tuna), Lean Bite Street sandwich, Power Bars & Power Bites, fresh juices, Max Lift Espresso / Latte Gains coffees. Full menu: fitfastfood.us.
+
+## Music
+Use pipeline/music_track.mp3 (ElevenLabs Music, approved by the owner): convert it to music_track.wav (44.1 kHz mono) next to mix.py and mix.py uses it automatically instead of the synth (looped/trimmed to the video, fade out). Keep the pops/dings/whoosh SFX on top.

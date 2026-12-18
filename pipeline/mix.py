@@ -36,6 +36,12 @@ for b in range(nb):
     for k in range(8): add(mus,x0+k*beat/2+beat/4,shaker(),0.08)
 e=int((T-1.5)*SR); mus[e:]*=np.linspace(1,0,N-e); mus[:int(0.3*SR)]*=np.linspace(0,1,int(0.3*SR))
 mus/=np.max(np.abs(mus))
+import os
+if os.path.exists("music_track.wav"):   # use a real music track instead of the synth
+    mt,_=sf.read("music_track.wav"); mt=mt.mean(1) if mt.ndim>1 else mt
+    if len(mt)<N: mt=np.tile(mt,N//len(mt)+1)
+    mt=mt[:N].copy(); f=int(1.5*SR); mt[-f:]*=np.linspace(1,0,f); mt[:int(0.2*SR)]*=np.linspace(0,1,int(0.2*SR))
+    mus=mt/np.max(np.abs(mt))
 # sfx
 sfx=np.zeros(N); off=tl["offsets"]
 def pop():
