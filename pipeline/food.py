@@ -259,7 +259,7 @@ def S_end(c, t, d, dur, L):
 
 SCENES = [S_hook, S_granola, S_yogurt, S_fatfree, S_smoothie, S_label, S_meal, S_end]
 LANG = {
- "en": {"order": "Order online", "pickup": "Pick-up only at", "healthy": "HEALTHY", "fatfree": "FAT-FREE", "fat": "fat", "infront": "In front of",
+ "en": {"order": "Order online", "pickup": "In front of", "healthy": "HEALTHY", "fatfree": "FAT-FREE", "fat": "fat", "infront": "In front of",
         "benefits": ["Balanced for your goals", "Real ingredients", "No additives"],
         "caps": ["You think you're eating healthy? Let's check.", "Granola bars? Many have as much sugar as a candy bar.",
                  "Flavored yogurt? Often loaded with added sugar.", "\"Fat-free\"? Fat out... sugar and additives in.",

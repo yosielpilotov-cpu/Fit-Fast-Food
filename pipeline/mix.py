@@ -49,12 +49,14 @@ def buzzer():
 for i,o in enumerate(off):
     if i: add(sfx,o-0.05,whoosh(),0.10)
     add(sfx,o+0.05,pop(),0.25)
-for k in range(9): add(sfx,off[1]+1.2+k*0.12,pop(),0.10)       # sugar cubes
-for k in range(10): add(sfx,off[2]+0.4+k*0.12,pop(),0.10)
-add(sfx,off[3]+1.3,pop(),0.2)
-for k in range(9): add(sfx,off[4]+0.5+k*0.12,pop(),0.10)
-add(sfx,off[5]+0.9,buzzer(),0.25)                                  # big X
-for k in range(3): add(sfx,off[6]+1.0+k*0.6,ding(),0.18)          # checks
+add(sfx,off[0]+0.7,buzzer(),0.18)                                   # can't pronounce
+for i in (1,2,3): add(sfx,off[i]+0.3,whoosh(),0.08); add(sfx,off[i]+1.4,ding(),0.15)   # decode reveal
+for k in range(3): add(sfx,off[2]+1.6+k*0.3,pop(),0.12)
+add(sfx,off[3]+2.0,pop(),0.2); add(sfx,off[3]+5.3,buzzer(),0.18); add(sfx,off[3]+7.0,pop(),0.2)
+for k,st in enumerate((0.3,1.4,2.35)): add(sfx,off[4]+st,pop(),0.2)
+add(sfx,off[4]+4.9,ding(),0.22)
+add(sfx,off[5]+3.3,buzzer(),0.22)
+for k in range(3): add(sfx,off[6]+1.6+k*0.6,ding(),0.18)
 add(sfx,off[7]+0.5,ding(),0.2)
 voice,_=sf.read(f"voice_{lang}.wav"); voice=np.pad(voice,(0,max(0,N-len(voice))))[:N]; voice=voice/np.max(np.abs(voice))*0.9
 ve=lp(np.abs(voice),int(0.2*SR)); duck=1-0.55*np.clip(ve/0.04,0,1)
