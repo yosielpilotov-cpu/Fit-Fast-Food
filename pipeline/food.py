@@ -247,24 +247,26 @@ def S_end(c, t, d, dur, L):
     c.set_source_rgb(1, 1, 1); c.paint(); background(c, t)
     lw, lh = LOGO.get_width(), LOGO.get_height(); sc = 760/lw * (0.9 + 0.1*back(t/0.5))
     a = ease(t/0.4)
-    c.save(); c.translate(W/2 - lw*sc/2, 620 - lh*sc/2); c.scale(sc, sc); c.set_source_surface(LOGO, 0, 0); c.paint_with_alpha(a); c.restore()
+    c.save(); c.translate(W/2 - lw*sc/2, 560 - lh*sc/2); c.scale(sc, sc); c.set_source_surface(LOGO, 0, 0); c.paint_with_alpha(a); c.restore()
     a = ease((t-0.6)/0.4)
-    text(c, "MEAL PREPS  ·  MIAMI", W/2, 1010, 54, INK, a=a)
-    c.set_source_rgba(*ORANGE, a); rrect(c, 150, 1070, 780, 110, 55); c.fill()
-    text(c, "@miamifitfastfood", W/2, 1145, 58, (1, 1, 1), a=a)
-    text(c, L["infront"], W/2, 1290, 42, INK, bold=False, a=a)
-    text(c, "Above & Beyond Fitness", W/2, 1350, 50, INK, a=a)
+    text(c, "MEAL PREPS  ·  MIAMI", W/2, 1000, 50, INK, a=a)
+    text(c, L["order"], W/2, 1090, 40, INK, bold=False, a=a)
+    c.set_source_rgba(*ORANGE, a); rrect(c, 170, 1120, 740, 115, 57); c.fill()
+    text(c, "fitfastfood.us", W/2, 1198, 64, (1, 1, 1), a=a)
+    text(c, L["pickup"], W/2, 1320, 44, INK, a=a)
+    text(c, "Above & Beyond Fitness", W/2, 1380, 50, INK, a=a)
+    text(c, "@miamifitfastfood", W/2, 1470, 40, DKGREEN, bold=False, a=a)
 
 SCENES = [S_hook, S_granola, S_yogurt, S_fatfree, S_smoothie, S_label, S_meal, S_end]
 LANG = {
- "en": {"healthy": "HEALTHY", "fatfree": "FAT-FREE", "fat": "fat", "infront": "In front of",
+ "en": {"order": "Order online", "pickup": "Pick-up only at", "healthy": "HEALTHY", "fatfree": "FAT-FREE", "fat": "fat", "infront": "In front of",
         "benefits": ["Balanced for your goals", "Real ingredients", "No additives"],
         "caps": ["You think you're eating healthy? Let's check.", "Granola bars? Many have as much sugar as a candy bar.",
                  "Flavored yogurt? Often loaded with added sugar.", "\"Fat-free\"? Fat out... sugar and additives in.",
                  "Bottled smoothies? Lots of sugar, little that fills you up.", "\"Healthy\" on the label doesn't mean healthy for you.",
                  "Our meal preps: real ingredients, no additives, balanced.", "Order your meal prep @miamifitfastfood"],
         "keys": ["HEALTHY", "SUGAR", "CANDY", "ADDITIVES", "FAT-FREE", "REAL", "BALANCED", "NO"]},
- "es": {"healthy": "SALUDABLE", "fatfree": "SIN GRASA", "fat": "grasa", "infront": "Frente a",
+ "es": {"order": "Pide online", "pickup": "Solo pick-up en", "healthy": "SALUDABLE", "fatfree": "SIN GRASA", "fat": "grasa", "infront": "Frente a",
         "benefits": ["Ingredientes reales", "Sin aditivos", "Balanceado para ti"],
         "caps": ["¿Crees que comes sano? Vamos a ver.", "¿Barras de granola? Muchas tienen tanta azúcar como un chocolate.",
                  "¿Yogur de sabores? Cargado de azúcar añadida.", "¿\"Sin grasa\"? Le quitan la grasa... y le agregan azúcar y aditivos.",

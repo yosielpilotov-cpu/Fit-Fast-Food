@@ -8,6 +8,10 @@ Core message: many "healthy" foods aren't; our meal preps are real ingredients, 
 - mix.py: original upbeat music (104 BPM marimba/bass/clap/shaker) + pops/whooshes/dings/buzzer keyed to scene offsets + voice ducking -> audio_en.wav.
 - Final: concat scenes with -c copy, mux audio, libx264 crf 24 veryfast, AAC 192k, +faststart.
 
+Ordering: meal preps are ordered and paid ONLY on the website fitfastfood.us (order by Thursday 10 AM for the following week). PICK-UP ONLY, no delivery, at Above & Beyond Fitness (2060 NE 153rd St, North Miami Beach). Never say delivery.
+End line (spoken): "Fit Fast Food. Order your meal prep at fit fast food dot u s... and pick it up right at Above and Beyond Fitness." End card: logo, "Order online" + fitfastfood.us pill, "Pick-up only at Above & Beyond Fitness", @miamifitfastfood.
+Brand slogans from the site you can use: "Eat clean. Live fit. No excuses." / "Your week, fully fueled." / "Tasty. Healthy. Fast."
+
 Narration: ElevenLabs voice Bonnie (2W2xusOcCwn9c7fnu1IO), model eleven_v4, 1 take.
 
 ## Topics done
