@@ -137,7 +137,7 @@ def ada_extra(c, t):
 S_ada = with_extra(S_ada, ada_extra)
 
 F.SCENES[:] = [S_hook, S_malto, S_flav, S_ada, S_sugar, S_rule, F.S_meal, F.S_end]
-F.LANG["en"]["benefits"] = ["Ingredients you can read", "Balanced for your goals", "Zero additives"]
+F.LANG["en"]["benefits"] = ["Ingredients you can read", "Balanced for your goals", "We don't cook with oil"]
 F.LANG["en"]["caps"] = ["If you can't pronounce it... should you be eating it?",
     "Maltodextrin: can spike blood sugar faster than table sugar.",
     "\"Natural flavors\" can hide solvents and additives you'll never see listed.",

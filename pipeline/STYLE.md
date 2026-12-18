@@ -38,3 +38,16 @@ Their top reels: 12.8M (real fish-farm footage, hook "Name a food worse than…"
 7. Occasional humour / meme formats break the pattern.
 8. Clear CTA to our solution: fitfastfood.us.
 Do NOT copy their claims (many seed-oil claims are disputed by dietitians); copy the format only, keep facts verified.
+
+## What we CAN and CANNOT say about Fit Fast Food (confirmed by the owner, Dec 2026)
+CAN say (true):
+- "We don't cook with oil." Food is cooked on griddles and pans; oil is only used raw, as a salad condiment.
+- "Spices and vegetables for flavor" — mostly spices instead of bottled sauces/dressings.
+- "Ingredients you can read", "Balanced for your goals", macro-balanced meal preps (site: ~156 g protein / ~2,090 kcal per full day, 5 meals).
+- Power Bars (Maria's original recipe): oats, grass-fed protein powder, water, nuts, dates, dark chocolate; no added sugar, no seed oils, no artificial flavors, no preservatives (as stated on fitfastfood.us).
+CANNOT say:
+- "Zero additives" / "no additives" for meal preps in general: ingredients are bought at the supermarket and some (protein powder, cheese, almond milk, tamari) may contain additives.
+- "No dressings at all": the poke bowl has a tamari sesame dressing.
+- Pick-up or delivery (for now).
+- Anything against nonstick/Teflon grills (we use griddles).
+Signature items to feature: Maria's Morning Glow overnight oats, Ivan's Morning Bulk, Greek Gains yogurt bowl, Power Blend / Banana Beast / Tropical Lift smoothies, Poke & Go bowl (tuna, beef tenderloin or chicken), Raw Avocado Toast (raw tuna), Lean Bite Street sandwich, Power Bars & Power Bites, fresh juices, Max Lift Espresso / Latte Gains coffees. Full menu: fitfastfood.us.
