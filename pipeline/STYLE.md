@@ -26,3 +26,15 @@ Narration: ElevenLabs voice Bonnie (2W2xusOcCwn9c7fnu1IO), model eleven_v4, 1 ta
 ## Topics done
 - 2026-12-18 | Label Decoder #1: maltodextrin, natural flavors, azodicarbonamide, sugar aliases | videos/label-decoder-1.mp4
 - 2026-12-18 | Healthy or Not (granola bars, flavored yogurt, fat-free, bottled smoothies) | videos/healthy-or-not.mp4
+
+## Viral playbook (from analysing @seedoilscout, 595K followers, and other viral food-label creators, Dec 2026)
+Their top reels: 12.8M (real fish-farm footage, hook "Name a food worse than…"), 1.2M (oil being poured, caption "text this to your friend when they ask for lunch at…"), 1.1M (comedy song parody), 369K (leaked kitchen footage of a chain restaurant's grills). Common patterns, applied to Fit Fast Food:
+1. ONE food or ingredient per video, one big reveal (not a list). 20-35 s.
+2. Hook names something people eat every week (protein bars, "healthy" smoothies, salad dressing, a chain-restaurant bowl, deli turkey) — generic categories only, NEVER brand names.
+3. "Behind the curtain": show how it's really made / what's really in it. Contrast with how WE make it (real ingredients, cooked fresh, balanced).
+4. Huge word-by-word captions in the middle of the screen (sound-off viewing), with keyword highlights.
+5. Comment bait without misinformation: end with a question ("What should we decode next? 👇") or "Name a 'healthy' food that isn't".
+6. Share bait in the caption: "Send this to the friend who thinks ___ is healthy".
+7. Occasional humour / meme formats break the pattern.
+8. Clear CTA to our solution: fitfastfood.us.
+Do NOT copy their claims (many seed-oil claims are disputed by dietitians); copy the format only, keep facts verified.
