@@ -12,6 +12,9 @@ Core message: many "healthy" foods aren't; our meal preps are real ingredients, 
 Ordering: meal preps are ordered ONLY on the website fitfastfood.us. Do NOT mention pick-up or delivery for now (user's request). Location: in front of Above & Beyond Fitness.
 End line (spoken): "Fit Fast Food. Order your meal prep at fit fast food dot u s." End card: logo, "MEAL PREPS · MIAMI", "Order online" + fitfastfood.us pill, "In front of Above & Beyond Fitness", @miamifitfastfood.
 
+## Format: DID YOU KNOW? (animated characters, series #1, #2, ...) — owner request 2026-12-19
+didyouknow.py: one verified general-nutrition fact per video, told by an animated presenter (brand-pink "FFF" shirt) whose mouth is lip-synced to the narration loudness (voice_en.wav), plus mini-people crowds, props (oats, beans, berries, broccoli, icons), a second character (customer) with the meal-prep tray, captions at y=1500, and the logo end card with "What should we explain next?" + "Follow for more Did You Know". Render: `python3 tl.py && python3 didyouknow.py stills 0:3 ... / video 0 1 ...`, then `python3 mix.py en dyk1` (SFX cue set; `ld2` = Label Decoder #2 cues).
+
 ## Main format: LABEL DECODER (series, numbered #1, #2, ...)
 Instagram "ingredient-label translation" format: the video is a decoder. decoder.py has it:
 - hook scene: an ingredient label + red "CAN'T PRONOUNCE IT?" banner, series tag "LABEL DECODER #N" at the top of every scene.
@@ -28,6 +31,7 @@ Narration: ElevenLabs voice Bonnie (2W2xusOcCwn9c7fnu1IO), model eleven_v4, 1 ta
 - 2026-12-18 | Label Decoder #1: maltodextrin, natural flavors, azodicarbonamide, sugar aliases | videos/label-decoder-1.mp4
 - 2026-12-18 | Healthy or Not (granola bars, flavored yogurt, fat-free, bottled smoothies) | videos/healthy-or-not.mp4
 - 2026-12-19 | Label Decoder #2: "uncured" deli turkey (cultured celery powder = natural nitrite source, carrageenan, processed meat/WHO) | videos/label-decoder-2.mp4
+- 2026-12-19 | Did You Know #1: fiber (fewer than 1 in 10 US adults get enough; 21-38 g/day; full, regular, cholesterol) | videos/did-you-know-1-fiber.mp4
 
 ## Viral playbook (from analysing @seedoilscout, 595K followers, and other viral food-label creators, Dec 2026)
 Their top reels: 12.8M (real fish-farm footage, hook "Name a food worse than…"), 1.2M (oil being poured, caption "text this to your friend when they ask for lunch at…"), 1.1M (comedy song parody), 369K (leaked kitchen footage of a chain restaurant's grills). Common patterns, applied to Fit Fast Food:
