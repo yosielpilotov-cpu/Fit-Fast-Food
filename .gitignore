@@ -1,0 +1,9 @@
+*.wav
+*.png
+*.tmp.mp4
+dc_s*.mp4
+en.mp3
+tl_en.json
+final*.mp4
+list.txt
+__pycache__/

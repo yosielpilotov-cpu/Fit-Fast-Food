@@ -1,10 +1,10 @@
 import json, subprocess, numpy as np, soundfile as sf
-SEG={"en":[(0,3.44),(3.87,9.85),(10.30,16.59),(17.00,25.72),(26.18,31.64),(32.33,36.19),(36.60,41.05),(41.45,45.17)]}
+SEG={"en":[(0,4.44),(4.82,11.63),(12.13,16.32),(16.69,22.20),(22.61,25.18),(25.71,32.85),(33.34,37.44)]}  # Label Decoder #2
 SR=44100
 for lang,seg in SEG.items():
     subprocess.run(["ffmpeg","-y","-loglevel","error","-i",f"{lang}.mp3","-ar",str(SR),"-ac","1",f"{lang}.wav"],check=True)
     a,_=sf.read(f"{lang}.wav")
-    lead=[0.15]+[0.3]*7; scenes=[]; spoken=[]; clips=[]
+    lead=[0.15]+[0.3]*(len(seg)-1); scenes=[]; spoken=[]; clips=[]
     for i,(s,e) in enumerate(seg):
         s=max(0,s-0.04); e=min(len(a)/SR,e+0.1); clip=a[int(s*SR):int(e*SR)]
         if False:
@@ -12,7 +12,7 @@ for lang,seg in SEG.items():
             if os.path.exists("end_en.mp3"):
                 subprocess.run(["ffmpeg","-y","-loglevel","error","-i","end_en.mp3","-ar",str(SR),"-ac","1","end_en.wav"],check=True)
                 b,_=sf.read("end_en.wav"); idx=np.where(np.abs(b)>0.01)[0]; clip=b[max(0,idx[0]-1500):idx[-1]+4000]
-        d=len(clip)/SR; tail=1.6 if i==7 else 0.3
+        d=len(clip)/SR; tail=2.6 if i==len(seg)-1 else 0.3
         scenes.append(round(lead[i]+d+tail,3)); spoken.append(round(d,3)); clips.append(clip)
     # frame-exact offsets
     off=[];acc=0

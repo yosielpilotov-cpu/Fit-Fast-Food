@@ -236,10 +236,11 @@ def S_meal(c, t, d, dur, L):
         text(c, word, 0, 10, 40, (1, 1, 1)); c.restore()
     items = L["benefits"]
     for i, s in enumerate(items):
-        st = 1.6 + i*0.6; p = ease((t-st)/0.35)
+        st = BEN_T0 + i*BEN_DT; p = ease((t-st)/0.35)
         if p <= 0: continue
         check(c, 170, 1010+i*105, p, 36); text(c, s, 230, 1027+i*105, 52, INK, align="l", a=p)
 
+BEN_T0, BEN_DT = 1.6, 0.6   # when the meal-prep checklist items appear (scene seconds)
 LOGO = None
 def S_end(c, t, d, dur, L):
     global LOGO
@@ -256,6 +257,16 @@ def S_end(c, t, d, dur, L):
     text(c, L["pickup"], W/2, 1320, 44, INK, a=a)
     text(c, "Above & Beyond Fitness", W/2, 1380, 50, INK, a=a)
     text(c, "@miamifitfastfood", W/2, 1470, 40, DKGREEN, bold=False, a=a)
+    if L.get("question"):   # comment bait + soft follow line
+        q = back((t-1.2)/0.35)
+        if t > 1.2:
+            c.save(); c.translate(W/2, 1610); c.scale(q, q)
+            c.select_font_face(SANS, 0, cairo.FONT_WEIGHT_BOLD); c.set_font_size(54); w = c.text_extents(L["question"])[4]
+            c.set_source_rgb(*INK); rrect(c, -w/2-40, -70, w+80, 105, 52); c.fill()
+            text(c, L["question"], 0, 0, 54, (1, 1, 1)); c.restore()
+            # little down arrow (emoji-free)
+            c.save(); c.set_source_rgba(*INK, q); c.move_to(W/2-26, 1690); c.line_to(W/2+26, 1690); c.line_to(W/2, 1725); c.close_path(); c.fill(); c.restore()
+        if L.get("follow"): text(c, L["follow"], W/2, 1800, 40, INK, bold=False, a=ease((t-1.6)/0.4))
 
 SCENES = [S_hook, S_granola, S_yogurt, S_fatfree, S_smoothie, S_label, S_meal, S_end]
 LANG = {
@@ -284,7 +295,7 @@ def render(lang, tl, idx, out):
     for i in range(n):
         t = i/FPS; s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(s)
         SCENES[idx](c, t, d, dur, L)
-        if idx < 6: caption(c, L["caps"][idx], max(0, t-lead), dur, y=1430)
+        if idx < len(L["caps"]) and L["caps"][idx]: caption(c, L["caps"][idx], max(0, t-lead), dur, y=1430)
         # quick slide-in from white at start
         if t < 0.12: c.set_source_rgba(1, 1, 1, 1-t/0.12); c.paint()
         s.flush(); p.stdin.write(bytes(s.get_data()))
@@ -295,7 +306,7 @@ def still(lang, idx, t, out):
     L = LANG[lang]; KEYWORDS.clear(); KEYWORDS.update(L["keys"])
     s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(s)
     SCENES[idx](c, t, 4, 3, L)
-    if idx < 6: caption(c, L["caps"][idx], t, 3, y=1430)
+    if idx < len(L["caps"]) and L["caps"][idx]: caption(c, L["caps"][idx], t, 3, y=1430)
     s.write_to_png(out)
 
 if __name__ == "__main__":
