@@ -66,8 +66,7 @@ if CUES=="ld3":   # --- Label Decoder #3 (protein bar) cues, match decoder.py --
     add(sfx,off[3]+0.6,whoosh(),0.08); add(sfx,off[3]+2.1,ding(),0.15); add(sfx,off[3]+2.2,pop(),0.15)
     for k in range(5): add(sfx,off[3]+3.3+k*0.15,pop(),0.08)
     add(sfx,off[4]+1.5,buzzer(),0.22)
-    for k in range(3): add(sfx,off[5]+1.4+k*1.55,ding(),0.16)
-    add(sfx,off[6]+0.5,ding(),0.2); add(sfx,off[6]+1.2,pop(),0.2)
+    add(sfx,off[5]+0.5,ding(),0.2); add(sfx,off[5]+1.2,pop(),0.2)
 elif CUES=="ld2":   # --- Label Decoder #2 cues (scene-local seconds match decoder.py) ---
     add(sfx,off[0]+0.2,pop(),0.2); add(sfx,off[0]+2.1,pop(),0.2); add(sfx,off[0]+3.5,buzzer(),0.16)
     add(sfx,off[1]+1.4,whoosh(),0.08); add(sfx,off[1]+3.6,ding(),0.15)

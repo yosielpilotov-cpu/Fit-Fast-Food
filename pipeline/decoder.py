@@ -208,7 +208,8 @@ S_malt = make_decode("Maltitol", "= a sugar alcohol", maltitol_extra, t0=1.5, t_
 S_chic = make_decode("Chicory root fiber", "= added fiber", chicory_extra, t0=0.6, t_tr=2.1, ctx=CTX)
 def S_rule3(c, t, d, dur, L): S_rule(c, t, d, dur, L, t1=0.3, t2=1.5)
 
-F.SCENES[:] = [S_hook, S_malt, S_gut, S_chic, S_rule3, F.S_meal, F.S_end]
+# owner 2026-12-20: inform first, promote later -> no meal-prep payoff scene; rule -> logo end card
+F.SCENES[:] = [S_hook, S_malt, S_gut, S_chic, S_rule3, F.S_end]
 F.BEN_T0, F.BEN_DT = 1.4, 1.55
 F.LANG["en"]["benefits"] = ["Ingredients you can read", "Balanced for your goals", "We don't cook with oil"]
 F.LANG["en"]["question"] = "What should we decode next?"
@@ -218,7 +219,6 @@ F.LANG["en"]["caps"] = ["A \"low sugar\" protein bar. The perfect snack, right?"
     "But in some people, too much can mean gas, bloating... even a laxative effect.",
     "And chicory root fiber? Added fiber that can cause gas too.",
     "",
-    "Our meal preps: ingredients you can read, balanced for your goals.",
     ""]
 F.LANG["en"]["keys"] = ["LOW", "SUGAR", "SNACK", "MALTITOL", "SUGAR ALCOHOL:", "ALCOHOL:", "CALORIES", "GAS", "BLOATING", "LAXATIVE",
                         "CHICORY", "FIBER", "READ", "BALANCED", "GOALS"]

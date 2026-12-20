@@ -21,7 +21,7 @@ Instagram "ingredient-label translation" format: the video is a decoder. decoder
 - decode scenes (make_decode): a zoomed label strip where the hidden ingredient is typed and scanned with a magnifier, an arrow, and a pink "= what it really is" translation card, plus a small visual (graph, chips, icon).
 - a "same thing" scene for aliases (e.g. sugar's other names → "= SUGAR").
 - the rule scene: "DON'T KNOW WHAT IT IS? → DON'T EAT IT." (user's core message: if you don't know what it is, don't eat it).
-- the meal-prep balance scene ("Ingredients you can read / Balanced for your goals / Zero additives") and the logo end card.
+- then straight to the logo end card. NO meal-prep payoff scene (owner, 2026-12-20: "first inform, promote later"). F.S_meal stays in food.py for later sales videos.
 Prefer HIDDEN, harmless-sounding ingredients over famous ones (user's request). Keep wording accurate; the "don't eat it" rule is presented as a rule of thumb, not a scientific claim.
 Brand slogans from the site you can use: "Eat clean. Live fit. No excuses." / "Your week, fully fueled." / "Tasty. Healthy. Fast."
 
@@ -32,7 +32,7 @@ Narration: ElevenLabs voice Bonnie (2W2xusOcCwn9c7fnu1IO), model eleven_v4, 1 ta
 - 2026-12-18 | Healthy or Not (granola bars, flavored yogurt, fat-free, bottled smoothies) | videos/healthy-or-not.mp4
 - 2026-12-19 | Label Decoder #2: "uncured" deli turkey (cultured celery powder = natural nitrite source, carrageenan, processed meat/WHO) | videos/label-decoder-2.mp4
 - 2026-12-19 | Did You Know #1: fiber (fewer than 1 in 10 US adults get enough; 21-38 g/day; full, regular, cholesterol) | videos/did-you-know-1-fiber.mp4
-- 2026-12-20 | Label Decoder #3: "low sugar" protein bar (maltitol = sugar alcohol: gas/bloating/laxative effect in some people; chicory root fiber = added fiber, can cause gas) | videos/label-decoder-3-protein-bar.mp4
+- 2026-12-20 | Label Decoder #3: "low sugar" protein bar (maltitol = sugar alcohol: gas/bloating/laxative effect in some people; chicory root fiber = added fiber, can cause gas) | videos/label-decoder-3-protein-bar.mp4 (re-cut without the meal-prep scene, 30 s)
 
 ## Viral playbook (from analysing @seedoilscout, 595K followers, and other viral food-label creators, Dec 2026)
 Their top reels: 12.8M (real fish-farm footage, hook "Name a food worse than…"), 1.2M (oil being poured, caption "text this to your friend when they ask for lunch at…"), 1.1M (comedy song parody), 369K (leaked kitchen footage of a chain restaurant's grills). Common patterns, applied to Fit Fast Food:
@@ -50,7 +50,8 @@ Do NOT copy their claims (many seed-oil claims are disputed by dietitians); copy
 CAN say (true):
 - "We don't cook with oil." Food is cooked on griddles and pans; oil is only used raw, as a salad condiment.
 - "Spices and vegetables for flavor" — mostly spices instead of bottled sauces/dressings.
-- "Ingredients you can read", "Balanced for your goals", macro-balanced meal preps (site: ~156 g protein / ~2,090 kcal per full day, 5 meals).
+- "Ingredients you can read", "Balanced for your goals", macro-balanced meal preps.
+- Macros (owner, 2026-12-20): each meal is balanced at ~35 g protein, 15 g fat, 45 g carbs (≈455 kcal). Older site figure: ~156 g protein / ~2,090 kcal per full day, 5 meals.
 - Power Bars (Maria's original recipe): oats, grass-fed protein powder, water, nuts, dates, dark chocolate; no added sugar, no seed oils, no artificial flavors, no preservatives (as stated on fitfastfood.us).
 CANNOT say:
 - "Zero additives" / "no additives" for meal preps in general: ingredients are bought at the supermarket and some (protein powder, cheese, almond milk, tamari) may contain additives.
@@ -63,4 +64,4 @@ Signature items to feature: Maria's Morning Glow overnight oats, Ivan's Morning 
 Use pipeline/music_track.mp3 (ElevenLabs Music, approved by the owner): convert it to music_track.wav (44.1 kHz mono) next to mix.py and mix.py uses it automatically instead of the synth (looped/trimmed to the video, fade out). Keep the pops/dings/whoosh SFX on top.
 
 ## Current goal (owner, Dec 2026): INFORM, not sell
-For now the videos are educational. No promos, discounts, order deadlines or hard-sell lines. Keep the meal-prep payoff short and the brand end card (logo + fitfastfood.us), and add a soft "Follow for more Label Decoders" on screen. Sales-focused marketing will come later.
+For now the videos are educational. No promos, discounts, order deadlines or hard-sell lines. No meal-prep payoff scene for now (owner, 2026-12-20); keep only the brand end card (logo + fitfastfood.us), and add a soft "Follow for more Label Decoders" on screen. Sales-focused marketing will come later.
