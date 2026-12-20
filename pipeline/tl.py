@@ -1,5 +1,5 @@
 import json, subprocess, numpy as np, soundfile as sf
-SEG={"en":[(0,4.45),(4.6,9.6),(9.71,14.35),(14.52,17.85),(17.97,22.0),(22.16,26.25),(26.44,30.64)]}  # Did You Know #1 (fiber)
+SEG={"en":[(0.05,3.65),(3.99,9.77),(10.08,15.01),(15.39,19.15),(19.5,21.17),(21.64,26.92),(27.27,31.3)]}  # Label Decoder #3 (protein bar)
 SR=44100
 for lang,seg in SEG.items():
     subprocess.run(["ffmpeg","-y","-loglevel","error","-i",f"{lang}.mp3","-ar",str(SR),"-ac","1",f"{lang}.wav"],check=True)

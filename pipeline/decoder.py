@@ -3,7 +3,7 @@ import food as F
 from food import *
 from additives import chip, stamp, magnifier
 
-SERIES = 2   # Label Decoder episode number
+SERIES = 3   # Label Decoder episode number
 def series_tag(c, a=1.0):
     chip(c, W/2, 175, f"LABEL DECODER  #{SERIES}", ORANGE, size=44, a=a)
 
@@ -95,118 +95,133 @@ def S_rule(c, t, d, dur, L, t1=0.3, t2=1.9):
         c.set_source_rgb(1, 1, 1); rrect(c, -400, -95, 800, 170, 40); c.fill()
         text(c, "DON'T EAT IT.", 0, 30, 100, RED); c.restore()
 
-# ---------- Label Decoder #2: "uncured" deli turkey ----------
-LEAF = (0.30, 0.62, 0.34)
-CTX = ("INGREDIENTS: turkey breast, water, salt,", "... sugar, vinegar, sea salt ...")
+# ---------- Label Decoder #3: "low sugar" protein bar ----------
+# (LD#2 deli-turkey scenes live in git history: commit a439603)
+CTX = ("INGREDIENTS: protein blend (milk protein,", "... almonds, cocoa butter, salt, ...")
 
-def deli_pack(c, x, y, sc=1.0):
-    c.save(); c.translate(x, y); c.scale(sc, sc)
-    c.set_source_rgba(0, 0, 0, 0.10); rrect(c, -372, -222, 760, 470, 48); c.fill()
-    c.set_source_rgb(0.93, 0.94, 0.95); rrect(c, -380, -235, 760, 470, 48); c.fill()
-    c.set_source_rgb(0.75, 0.77, 0.8); c.set_line_width(6); rrect(c, -380, -235, 760, 470, 48); c.stroke()
-    # folded slices under the clear lid
-    for i in range(6):
-        sx = -270 + i*108; sy = -95 + 18*math.sin(i*1.7)
-        c.set_source_rgb(0.95, 0.83, 0.74); c.arc(sx, sy, 120, 0, 2*math.pi); c.fill()
-        c.set_source_rgb(0.88, 0.72, 0.62); c.set_line_width(4); c.arc(sx, sy, 120, 0, 2*math.pi); c.stroke()
-    # label band
-    c.set_source_rgb(1, 1, 1); rrect(c, -330, 40, 660, 160, 26); c.fill()
-    c.set_source_rgb(*INK); c.set_line_width(4); rrect(c, -330, 40, 660, 160, 26); c.stroke()
-    text(c, "OVEN ROASTED", 0, 105, 50, INK); text(c, "TURKEY BREAST", 0, 168, 56, DKGREEN)
+def protein_bar(c, x, y, sc=1.0, rot=-0.06):
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(sc, sc)
+    c.set_source_rgba(0, 0, 0, 0.10); rrect(c, -400, -125, 820, 270, 40); c.fill()
+    # crimped foil ends
+    for sx in (-1, 1):
+        c.set_source_rgb(0.80, 0.81, 0.84); c.move_to(sx*360, -120)
+        for k in range(9): c.line_to(sx*(420 if k % 2 == 0 else 395), -120 + k*30)
+        c.line_to(sx*360, 120); c.close_path(); c.fill()
+    c.set_source_rgb(0.25, 0.22, 0.24); rrect(c, -370, -125, 740, 250, 30); c.fill()
+    c.set_source_rgba(1, 1, 1, 0.10); rrect(c, -350, -110, 700, 60, 24); c.fill()   # shine
+    c.set_source_rgb(*GREEN); rrect(c, -370, -30, 740, 26, 0); c.fill()
+    text(c, "PROTEIN", -40, -55, 78, (1, 1, 1)); text(c, "BAR", -40, 75, 70, GREEN)
+    text(c, "chocolate crunch", -40, 112, 30, (1, 1, 1), bold=False, a=0.7)
     c.restore()
 
-def leaf_badge(c, x, y, s, p, rot):
+def badge(c, x, y, s, p, rot, col=None, size=50):
     if p <= 0: return
+    col = col or (0.30, 0.62, 0.34)
     c.save(); c.translate(x, y); c.rotate(rot); sc = back(p); c.scale(sc, sc)
-    c.select_font_face(SANS, 0, cairo.FONT_WEIGHT_BOLD); c.set_font_size(52); w = c.text_extents(s)[4]
-    c.set_source_rgb(*LEAF); rrect(c, -w/2-40, -62, w+80, 98, 49); c.fill()
-    text(c, s, 0, 6, 52, (1, 1, 1)); c.restore()
+    c.select_font_face(SANS, 0, cairo.FONT_WEIGHT_BOLD); c.set_font_size(size); w = c.text_extents(s)[4]
+    c.set_source_rgb(*col); rrect(c, -w/2-40, -size*1.2, w+80, size*1.9, size*0.95); c.fill()
+    text(c, s, 0, size*0.12, size, (1, 1, 1)); c.restore()
 
 def S_hook(c, t, d, dur, L):
     background(c, t); series_tag(c, ease(t/0.3))
-    deli_pack(c, W/2, 640, back(t/0.35))
-    leaf_badge(c, W/2-150, 330, "UNCURED", (t-0.2)/0.35, -0.08)
-    leaf_badge(c, W/2+120, 960, "NO NITRATES ADDED*", (t-2.1)/0.35, 0.05)
-    if t > 3.5: stamp(c, W/2+300, 470, "CLEAN?", ease((t-3.5)/0.3), RED, 60, 0.15)
+    protein_bar(c, W/2, 680, back(t/0.35))
+    badge(c, W/2-170, 420, "LOW SUGAR", (t-0.3)/0.35, -0.08)
+    badge(c, W/2+200, 950, "20g PROTEIN", (t-1.2)/0.35, 0.06, ORANGE)
+    if t > 3.4: stamp(c, W/2+270, 1150, "HEALTHY?", ease((t-3.4)/0.3), RED, 62, -0.12)
 
-def celery(c, x, y, p):
-    if p <= 0: return
-    c.save(); c.translate(x, y); c.scale(p, p)
-    for i, dx in enumerate((-28, 0, 28)):
-        c.set_source_rgb(0.55, 0.78, 0.38) if i != 1 else c.set_source_rgb(0.47, 0.72, 0.32)
-        rrect(c, dx-16, -40, 32, 190, 16); c.fill()
-    for dx in (-40, 0, 40):
-        c.set_source_rgb(*LEAF); c.arc(dx, -55, 34, 0, 2*math.pi); c.fill()
-    c.restore()
+def maltitol_extra(c, t):
+    if t > 3.9: chip(c, W/2-210, 1130, "sweet like sugar", (0.88, 0.88, 0.9), INK, size=42, a=ease((t-3.9)/0.3))
+    if t > 5.1: chip(c, W/2+230, 1130, "fewer calories", (0.88, 0.88, 0.9), INK, size=42, a=ease((t-5.1)/0.3))
 
-def celery_extra(c, t):
-    celery(c, W/2-300, 1110, back((t-3.4)/0.35) if t > 3.4 else 0)
-    if t > 3.8:
-        a = ease((t-3.8)/0.3)
-        c.save(); c.set_source_rgba(*INK, a); c.set_line_width(10); c.set_line_cap(cairo.LINE_CAP_ROUND)
-        c.move_to(W/2-200, 1120); c.line_to(W/2-80, 1120); c.move_to(W/2-110, 1095); c.line_to(W/2-80, 1120); c.line_to(W/2-110, 1145); c.stroke(); c.restore()
-        chip(c, W/2+120, 1135, "NITRITE", INK, size=50, a=a)
-    if t > 6.3: stamp(c, W/2+170, 1235, "STILL CURED", ease((t-6.3)/0.3), RED, 52, -0.1)
-
-def drops_extra(c, t):
-    if t < 3.4: return
-    r = random.Random(11)
-    for i in range(9):
-        st = 3.4 + i*0.09; p = ease((t-st)/0.4)
-        if p <= 0: continue
-        x = W/2 - 330 + i*82; y = 1240 - 130*p + 12*math.sin(t*3+i)
-        c.save(); c.translate(x, y); s = 0.45 + 0.15*r.random(); c.scale(s, s)
-        c.set_source_rgba(0.35, 0.62, 0.9, p); c.move_to(0, -70); c.curve_to(40, -20, 60, 10, 60, 30); c.arc(0, 30, 60, 0, math.pi); c.curve_to(-60, 10, -40, -20, 0, -70); c.fill()
+def belly(c, x, y, t, swell):
+    """cartoon stomach that puffs up and rumbles"""
+    c.save(); c.translate(x, y)
+    s = 1 + 0.12*swell*(1 + 0.2*math.sin(t*10)); c.scale(s, s)
+    def shape():
+        c.move_to(-40, -230); c.curve_to(-50, -150, -170, -150, -190, -10)
+        c.curve_to(-210, 140, -60, 230, 80, 190); c.curve_to(170, 165, 215, 90, 230, 140)
+        c.line_to(250, 90); c.curve_to(220, 20, 160, 70, 120, 60)
+        c.curve_to(40, 40, 50, -120, 40, -230); c.close_path()
+    shape(); c.set_source_rgb(0.96, 0.70, 0.72); c.fill_preserve()
+    c.set_source_rgb(*INK); c.set_line_width(8); c.stroke()
+    # face
+    c.set_source_rgb(*INK); c.arc(-90, 40, 12, 0, 2*math.pi); c.fill(); c.arc(-20, 40, 12, 0, 2*math.pi); c.fill()
+    c.set_line_width(7); c.set_line_cap(cairo.LINE_CAP_ROUND)
+    if swell > 0.3: c.arc_negative(-55, 115, 30, -0.3, math.pi+0.3)   # frown
+    else: c.arc(-55, 75, 30, 0.3, math.pi-0.3)
+    c.stroke(); c.restore()
+    if swell > 0.2:   # rumble lines
+        c.save(); c.set_source_rgba(*INK, swell); c.set_line_width(7); c.set_line_cap(cairo.LINE_CAP_ROUND)
+        for sx in (-1, 1):
+            for k in range(3):
+                r = 270 + k*28
+                c.arc(x, y, r, -0.35 + (0 if sx > 0 else math.pi), 0.35 + (0 if sx > 0 else math.pi)); c.new_sub_path()
+            c.stroke()
         c.restore()
 
-
-def S_who(c, t, d, dur, L):
+def S_gut(c, t, d, dur, L):
     background(c, t); series_tag(c)
-    # cured -> processed meat
-    p = back(t/0.35)
-    c.save(); c.translate(W/2, 420); c.scale(p, p)
-    c.select_font_face(SANS, 0, cairo.FONT_WEIGHT_BOLD)
-    text(c, "CURED", -250, 20, 70, INK)
-    c.set_source_rgb(*ORANGE); c.set_line_width(12); c.set_line_cap(cairo.LINE_CAP_ROUND)
-    c.move_to(-90, 0); c.line_to(0, 0); c.move_to(-25, -25); c.line_to(0, 0); c.line_to(-25, 25); c.stroke()
+    a = back(t/0.3)
+    c.save(); c.translate(W/2, 360); c.scale(a, a)
+    c.set_source_rgb(*ORANGE); rrect(c, -330, -70, 660, 120, 60); c.fill()
+    text(c, "TOO MUCH MALTITOL", 0, 12, 52, (1, 1, 1)); c.restore()
+    if t > 0.6: chip(c, W/2, 500, "in some people", (0.88, 0.88, 0.9), INK, size=40, a=ease((t-0.6)/0.3))
+    sw = ease((t-2.4)/1.2)
+    belly(c, W/2, 830, t, sw)
+    # gas bubbles once "gas" is said
+    if t > 2.5:
+        r = random.Random(5)
+        for i in range(10):
+            st = 2.5 + i*0.12; p = clamp((t-st)/1.4)
+            if p <= 0: continue
+            bx = W/2 + r.uniform(-200, 200); by = 830 - 230 - 120*p
+            c.set_source_rgba(0.6, 0.75, 0.55, 0.6*(1-p)); c.arc(bx, by, 16 + 20*r.random(), 0, 2*math.pi); c.fill()
+    for i, (s, st, x) in enumerate((("GAS", 2.5, W/2-360), ("BLOATING", 3.15, W/2+330), ("LAXATIVE EFFECT", 4.25, W/2))):
+        if t > st:
+            y = 1170 if i == 2 else 700
+            chip(c, x, y, s, RED, size=48, a=ease((t-st)/0.25))
+
+def bubbles_extra(c, t):
+    if t < 3.3: return
+    r = random.Random(9)
+    for i in range(12):
+        st = 3.3 + i*0.07; p = clamp((t-st)/1.2)
+        if p <= 0: continue
+        bx = W/2 - 330 + i*60; by = 1260 - 200*p
+        c.set_source_rgba(0.6, 0.75, 0.55, 0.7*(1-p*0.6)); c.arc(bx, by, 14 + 16*r.random(), 0, 2*math.pi); c.fill()
+    chip(c, W/2+300, 1150, "GAS", RED, size=46, a=ease((t-3.4)/0.25))
+
+def root(c, x, y, p):
+    if p <= 0: return
+    c.save(); c.translate(x, y); c.scale(p, p)
+    c.set_source_rgb(0.72, 0.56, 0.38); c.move_to(-40, -60); c.curve_to(-30, 40, -10, 110, 0, 160); c.curve_to(10, 110, 30, 40, 40, -60); c.close_path(); c.fill()
+    c.set_source_rgb(0.30, 0.62, 0.34)
+    for dx, rot in ((-30, -0.5), (0, 0), (30, 0.5)):
+        c.save(); c.translate(dx, -70); c.rotate(rot); c.scale(0.45, 1); c.arc(0, -55, 50, 0, 2*math.pi); c.fill(); c.restore()
     c.restore()
-    q = back((t-1.6)/0.35)
-    if t > 1.6:
-        c.save(); c.translate(W/2+230, 420); c.scale(q, q)
-        c.set_source_rgb(*ORANGE); rrect(c, -230, -110, 460, 190, 36); c.fill()
-        text(c, "PROCESSED", 0, -20, 60, (1, 1, 1)); text(c, "MEAT", 0, 50, 60, (1, 1, 1)); c.restore()
-    # examples row
-    for i, s in enumerate(("deli meats", "ham", "hot dogs", "bacon")):
-        st = 2.1 + i*0.15
-        if t > st: chip(c, W/2 + (i-1.5)*235, 640, s, (0.88, 0.88, 0.9), INK, size=38, a=ease((t-st)/0.3))
-    # WHO card
-    r = back((t-3.0)/0.35)
-    if t > 3.0:
-        c.save(); c.translate(W/2, 930); c.scale(r, r)
-        c.set_source_rgb(1, 1, 1); rrect(c, -430, -180, 860, 330, 36); c.fill()
-        c.set_source_rgb(*INK); c.set_line_width(6); rrect(c, -430, -180, 860, 330, 36); c.stroke()
-        text(c, "World Health Organization", 0, -100, 46, INK, bold=False)
-        text(c, "LINKED TO", 0, -10, 64, INK)
-        text(c, "COLORECTAL CANCER", 0, 80, 64, RED); c.restore()
-    if t > 5.0: chip(c, W/2, 1205, "IARC GROUP 1", RED, size=44, a=ease((t-5.0)/0.3))
 
-S_celery = make_decode("Cultured celery powder", "= a natural source of nitrites", celery_extra, t0=1.4, t_tr=3.6, ctx=CTX)
-S_carra = make_decode("Carrageenan", "= seaweed thickener that helps hold added water", drops_extra, t0=0.3, t_tr=1.9, ctx=CTX)
+def chicory_extra(c, t):
+    root(c, W/2-330, 1160, back((t-2.2)/0.35) if t > 2.2 else 0)
+    bubbles_extra(c, t)
 
-F.SCENES[:] = [S_hook, S_celery, S_carra, S_who, S_rule, F.S_meal, F.S_end]
-F.BEN_T0, F.BEN_DT = 4.4, 1.0
-F.LANG["en"]["benefits"] = ["Ingredients you can read", "Spices for flavor", "We don't cook with oil"]
+S_malt = make_decode("Maltitol", "= a sugar alcohol", maltitol_extra, t0=1.5, t_tr=2.8, ctx=CTX)
+S_chic = make_decode("Chicory root fiber", "= added fiber", chicory_extra, t0=0.6, t_tr=2.1, ctx=CTX)
+def S_rule3(c, t, d, dur, L): S_rule(c, t, d, dur, L, t1=0.3, t2=1.5)
+
+F.SCENES[:] = [S_hook, S_malt, S_gut, S_chic, S_rule3, F.S_meal, F.S_end]
+F.BEN_T0, F.BEN_DT = 1.4, 1.55
+F.LANG["en"]["benefits"] = ["Ingredients you can read", "Balanced for your goals", "We don't cook with oil"]
 F.LANG["en"]["question"] = "What should we decode next?"
 F.LANG["en"]["follow"] = "Follow for more Label Decoders"
-F.LANG["en"]["caps"] = ["\"Uncured\" deli turkey. \"No nitrates added.\" Sounds clean, right?",
-    "Flip it over. Cultured celery powder: a natural source of nitrites. Still cured.",
-    "Carrageenan: a seaweed thickener that helps the meat hold added water.",
-    "Cured meats = processed meat, linked to colorectal cancer by the WHO.",
+F.LANG["en"]["caps"] = ["A \"low sugar\" protein bar. The perfect snack, right?",
+    "Flip it over. Maltitol. A sugar alcohol: sweet like sugar, with fewer calories.",
+    "But in some people, too much can mean gas, bloating... even a laxative effect.",
+    "And chicory root fiber? Added fiber that can cause gas too.",
     "",
-    "Our meal preps: real chicken off the griddle, seasoned with spices.",
+    "Our meal preps: ingredients you can read, balanced for your goals.",
     ""]
-F.LANG["en"]["keys"] = ["UNCURED", "NITRATES", "CLEAN", "CELERY", "NITRITES.", "CURED.", "CARRAGEENAN:", "SEAWEED", "WATER.",
-                        "PROCESSED", "COLORECTAL", "CANCER", "CHICKEN", "SPICES."]
+F.LANG["en"]["keys"] = ["LOW", "SUGAR", "SNACK", "MALTITOL", "SUGAR ALCOHOL:", "ALCOHOL:", "CALORIES", "GAS", "BLOATING", "LAXATIVE",
+                        "CHICORY", "FIBER", "READ", "BALANCED", "GOALS"]
 
 if __name__ == "__main__":
     if sys.argv[1] == "stills":
