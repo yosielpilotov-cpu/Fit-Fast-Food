@@ -42,6 +42,10 @@ Same 3D set, re-directed with the kinetic-cut-video, hook-writer, short-form-vid
 - Finish with the skill's QA report (still time per shot, sound at each cut).
 kit.js = reusable props and helpers for the next episodes.
 
+### Pace (owner, 2026-12-21: LD#4 kinetic felt "too fast, but we can test it")
+From LD#5 on, same 3D look but calmer: 9-12 shots in 28-34 s, most shots 2-3.5 s, none under 1.5 s. Every on-screen word stays readable for at least 1.2 s after it lands. Leave 0.3-0.5 s of air between spoken phrases. At most 4-5 hard hits (flash + shake) per video; other cuts are clean, on the beat. Hold the "= what it really is" reveal at least 2 s.
+LD#4 kinetic (16 shots, 27 s) is the fast test: compare its watch time with later episodes when the owner shares numbers.
+
 ## Topics done
 - 2026-12-18 | Label Decoder #1: maltodextrin, natural flavors, azodicarbonamide, sugar aliases | videos/label-decoder-1.mp4
 - 2026-12-18 | Healthy or Not (granola bars, flavored yogurt, fat-free, bottled smoothies) | videos/healthy-or-not.mp4
