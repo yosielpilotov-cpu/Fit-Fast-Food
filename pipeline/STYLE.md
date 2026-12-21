@@ -42,6 +42,21 @@ Same 3D set, re-directed with the kinetic-cut-video, hook-writer, short-form-vid
 - Finish with the skill's QA report (still time per shot, sound at each cut).
 kit.js = reusable props and helpers for the next episodes.
 
+### Situational backgrounds (owner, 2026-12-21; applies to every new episode)
+The food is shown in the place where people really meet it; the coffee creamer is in a coffee shop. Build that place in 3D for each episode: protein bar or shake = gym, salad dressing = home kitchen, deli turkey = sandwich counter, cereal = breakfast table, yogurt = supermarket fridge, etc.
+- How: write a room like `cafeRoom()` in kit.js, pass it to `backdrop(room, bulbs)` (renders once and blurs it like a real lens, with bokeh on the lamps), then `place(tex, {bx})` gives a wooden table with the room behind. `cafe()` is ready to reuse. Shift `bx` per shot so each angle shows another part of the room.
+- Where: hook, product and label shots happen in the place. The ingredient reveals and the rule stay on plain palette colours, so the reveal pops.
+- Keep 4-6 recognisable objects of the place visible above the product (cafe: espresso machine, shelves, chalkboard, stools), low camera (direction y 0.1-0.35) so the room shows. No real brands, logos or readable shop names.
+- Put some palette colours in the room (teal wall, pink and mango stools) so place and studio shots belong together.
+
+### Colour palette (owner, 2026-12-21: "expand the palette a bit more")
+`PAL` in kit.js: pink, mint, lilac, peach, sky, mango, cream, berry, plum (use `set(...PAL.mint)`).
+- Brand pink #E59FA2 stays the anchor: keyword pills, series tag, main prop and end card.
+- One colour per idea, not per cut: shots about the same thing share a colour. 5-7 set colours per video, and the mix changes from episode to episode.
+- Take the colour from the food when there is one (oil = mango, water = sky, milk = cream); otherwise pick the one that makes the prop stand out (pink bottle on mint or lilac).
+- Never a prop on its own colour (white mugs on peach, not pink ones). Red is only for warnings, green only for "yes/label claims".
+- The rule scene gets the strongest colour (berry); plum is for one dark moment at most.
+
 ### Pace (owner, 2026-12-21: LD#4 kinetic felt "too fast, but we can test it")
 From LD#5 on, same 3D look but calmer: 9-12 shots in 28-34 s, most shots 2-3.5 s, none under 1.5 s. Every on-screen word stays readable for at least 1.2 s after it lands. Leave 0.3-0.5 s of air between spoken phrases. At most 4-5 hard hits (flash + shake) per video; other cuts are clean, on the beat. Hold the "= what it really is" reveal at least 2 s.
 LD#4 kinetic (16 shots, 27 s) is the fast test: compare its watch time with later episodes when the owner shares numbers.
@@ -52,7 +67,7 @@ LD#4 kinetic (16 shots, 27 s) is the fast test: compare its watch time with late
 - 2026-12-19 | Label Decoder #2: "uncured" deli turkey (cultured celery powder = natural nitrite source, carrageenan, processed meat/WHO) | videos/label-decoder-2.mp4
 - 2026-12-19 | Did You Know #1: fiber (fewer than 1 in 10 US adults get enough; 21-38 g/day; full, regular, cholesterol) | videos/did-you-know-1-fiber.mp4
 - 2026-12-20 | Label Decoder #3: "low sugar" protein bar (maltitol = sugar alcohol: gas/bloating/laxative effect in some people; chicory root fiber = added fiber, can cause gas) | videos/label-decoder-3-protein-bar.mp4 (re-cut without the meal-prep scene, 30 s)
-- 2026-12-21 | Label Decoder #4: coffee creamer (often no cream: water, sugar, vegetable oil; sodium caseinate = milk protein, allowed in "non-dairy" per 21 CFR 101.4(d); dipotassium phosphate = mineral salt, anti-curdling) | videos/label-decoder-4-coffee-creamer.mp4 (flat) and videos/label-decoder-4-coffee-creamer-3d.mp4 (3D) and videos/label-decoder-4-coffee-creamer-kinetic.mp4 (kinetic 3D cut, 27 s, the best one)
+- 2026-12-21 | Label Decoder #4: coffee creamer (often no cream: water, sugar, vegetable oil; sodium caseinate = milk protein, allowed in "non-dairy" per 21 CFR 101.4(d); dipotassium phosphate = mineral salt, anti-curdling) | videos/label-decoder-4-coffee-creamer.mp4 (flat) and videos/label-decoder-4-coffee-creamer-3d.mp4 (3D) and videos/label-decoder-4-coffee-creamer-kinetic.mp4 (kinetic 3D cut, 27 s) and videos/label-decoder-4-coffee-creamer-cafe.mp4 (same cut + wider palette + coffee-shop background: the CURRENT REFERENCE)
 
 ## Viral playbook (from analysing @seedoilscout, 595K followers, and other viral food-label creators, Dec 2026)
 Their top reels: 12.8M (real fish-farm footage, hook "Name a food worse than…"), 1.2M (oil being poured, caption "text this to your friend when they ask for lunch at…"), 1.1M (comedy song parody), 369K (leaked kitchen footage of a chain restaurant's grills). Common patterns, applied to Fit Fast Food:

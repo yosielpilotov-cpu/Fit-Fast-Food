@@ -6,6 +6,8 @@ import { TTFLoader } from 'three/addons/loaders/TTFLoader.js';
 import { Font } from 'three/addons/loaders/FontLoader.js';
 import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
 const B = 60 / 110, W = 1080, H = 1920, PINK = '#e59fa2', DEEP = '#db858f', INK = '#383335', RED = '#e03833';
+// extended palette (owner, 2026-12-21): [wall, floor] pairs for set(...PAL.x); brand pink stays the anchor
+const PAL = { pink: ['#f6c3c4', '#f8cfcd'], mint: ['#a5dcc6', '#b5e4d1'], lilac: ['#c6b3ec', '#d2c2f1'], peach: ['#ffb08a', '#ffbf9d'], sky: ['#8fc9ec', '#a4d5f1'], mango: ['#efb93a', '#f4c552'], cream: ['#fff1df', '#fff5e8'], berry: ['#b8365c', '#c4466a'], plum: ['#3d2434', '#4a2c3e'] };
 const data = await (await fetch('data_k.json')).json(); const KEYS = new Set(data.keys);
 await document.fonts.load('700 60px Pop');
 const font = new Font(await new TTFLoader().loadAsync('Poppins-Bold.ttf'));
@@ -104,4 +106,50 @@ function shoot(keys, t) {   // keys: [t, look, dir, wide]
 const proj = (x, y, z) => { const v = new T.Vector3(x, y, z).project(cam); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H]; };
 
 
-export { T, W, H, PINK, DEEP, INK, RED, B, data, font, cl, io, out, back, P, mix, rnd, R, mat, canvasTex, mesh, lathe, smooth, set, contact, mug, coffee, LW, LH, RB, LAB, FX, BX, drawLabel, bottle, face, glassMat, text3, outC, G, rr, pill, captions, cam, shoot, proj, RoundedBoxGeometry };
+
+// ---------- situational places (owner, 2026-12-21): a 3D room rendered once, blurred like a real lens, behind a real 3D table ----------
+function woodTex(base = [186, 126, 78], planks = 5) {
+  const { c, g, x } = canvasTex(1024, 1024), im = g.createImageData(1024, 1024), d = im.data, ph = 1024 / planks;
+  for (let j = 0; j < 1024; j++) for (let i = 0; i < 1024; i++) { const p = Math.floor(j / ph), e = (j % ph) / ph, o = rnd(p + 3) * 900, u = i + o, w = 5 * Math.sin(u * .006 + p) + 3 * Math.sin(u * .017 + p * 2.1), gr = .5 + .5 * Math.sin((j + w * 2.2) * .42 + Math.sin(u * .01) * 1.6), fine = rnd(Math.floor((j + w) * 1.7) + p * 977) , gap = e < .012 || e > .988 ? .55 : 1, t = (.86 + .11 * gr + .07 * fine + .1 * (rnd(p + 41) - .5)) * gap, q = (j * 1024 + i) * 4; d[q] = base[0] * t; d[q + 1] = base[1] * t; d[q + 2] = base[2] * t; d[q + 3] = 255; }
+  g.putImageData(im, 0, 0); x.wrapS = x.wrapT = T.RepeatWrapping; return x;
+}
+const WOOD = woodTex();
+function backdrop(room, bulbs, { w = 2700, h = 1900, blur = 8, from = [0, 2.5, 10], look = [0, 2.1, -3], fov = 40 } = {}) {   // room -> blurred canvas texture with bokeh discs on the light bulbs
+  const c2 = new T.PerspectiveCamera(fov, w / h, .1, 80); c2.position.set(...from); c2.lookAt(...look); c2.updateMatrixWorld(); R.setSize(w, h, false); R.render(room, c2);
+  const a = document.createElement('canvas'); a.width = w; a.height = h; a.getContext('2d').drawImage(R.domElement, 0, 0); R.setSize(W, H, false);
+  const { g, x } = canvasTex(w, h); g.filter = `blur(${blur}px)`; g.drawImage(a, -30, -30, w + 60, h + 60); g.filter = 'none'; g.globalCompositeOperation = 'screen';
+  for (const [px, py, pz, r, col] of bulbs) { const v = new T.Vector3(px, py, pz).project(c2), X = (v.x + 1) / 2 * w, Y = (1 - v.y) / 2 * h, q = g.createRadialGradient(X, Y, r * .2, X, Y, r); q.addColorStop(0, col + 'dd'); q.addColorStop(.86, col + 'bb'); q.addColorStop(1, col + '00'); g.fillStyle = q; g.beginPath(); g.arc(X, Y, r, 0, 7); g.fill(); const z = g.createRadialGradient(X, Y, r, X, Y, r * 5); z.addColorStop(0, col + '44'); z.addColorStop(1, col + '00'); g.fillStyle = z; g.fillRect(X - r * 5, Y - r * 5, r * 10, r * 10); }
+  g.globalCompositeOperation = 'source-over'; return x;
+}
+let CAFE = null;
+function cafeRoom() {
+  if (CAFE) return CAFE; const s = new T.Scene(); s.background = new T.Color('#2f5f57'); s.environment = env; s.environmentIntensity = .5; const M = (c, o) => mat(c, { roughness: .7, ...o }), bx = (w, h, d, m, p) => mesh(new T.BoxGeometry(w, h, d), m, p, s);
+  const teal = M('#4f9c8d'), cream = M('#ffeeda'), wd = M('#f3dcc4', { map: WOOD }), dark = M('#5b3420'), pink = M('#eb9fa6'), steel = M('#d9dde0', { metalness: .85, roughness: .25 }), green = M('#3f8f57'), mango = M('#f2b13c');
+  bx(30, 14, .3, teal, [0, 7, -7]); bx(30, .1, 14, M('#d9a679'), [0, -.05, 0]);
+  for (let i = 0; i < 40; i++) for (let j = 0; j < 5; j++) bx(.6, .28, .06, (i * 7 + j * 3) % 9 === 0 ? pink : cream, [-12.6 + i * .64 + (j % 2) * .32, 1.75 + j * .32, -6.8]);   // tiles
+  bx(8.6, 1.5, 1.2, wd, [-1.2, .75, -5]); bx(8.9, .13, 1.4, cream, [-1.2, 1.55, -5]); bx(4.6, 4.6, .1, new T.MeshBasicMaterial({ color: '#ffeecb' }), [-9, 3.6, -6.6]); bx(.12, 4.6, .16, cream, [-9, 3.6, -6.5]); bx(4.6, .12, .16, cream, [-9, 4, -6.5]); for (let i = 0; i < 9; i++) bx(.05, 1.3, .05, dark, [-5.2 + i * 1, .72, -4.38]);
+  // espresso machine and grinder
+  bx(1.9, 1.05, .9, steel, [-2.3, 2.2, -5.1]); bx(2.05, .16, 1, pink, [-2.3, 2.78, -5.1]); bx(1.5, .1, .8, dark, [-2.3, 1.72, -4.8]); for (const x of [-2.8, -1.9]) { mesh(new T.CylinderGeometry(.13, .1, .3, 20), dark, [x, 2.2, -4.55], s); mesh(new T.CylinderGeometry(.13, .1, .2, 20), cream, [x, 1.88, -4.55], s); } for (let i = 0; i < 6; i++) mesh(new T.CylinderGeometry(.13, .1, .2, 20), i % 2 ? pink : cream, [-3 + i * .29, 2.97, -5.1], s);
+  mesh(new T.CylinderGeometry(.3, .16, .5, 20), M('#7a4a28', { transparent: true, opacity: .85 }), [-.6, 2.75, -5.1], s); bx(.45, .9, .45, dark, [-.6, 2.05, -5.1]);
+  // pastry case, plants, shelves
+  bx(1.9, .85, .8, M('#fff6ea', { emissive: '#ffd9a0', emissiveIntensity: .5 }), [1.7, 2.05, -5]); for (let i = 0; i < 5; i++) mesh(new T.SphereGeometry(.15, 16, 12), i % 2 ? mango : M('#b56a35'), [1.05 + i * .33, 1.95, -4.5], s);
+  for (const [y, x0] of [[3.95, -4.6], [4.95, -4.6]]) { bx(5.6, .1, .55, wd, [-2.4, y, -6.55]); for (let i = 0; i < 12; i++) { const m = [cream, pink, mango, M('#c6b3ec'), green, M('#ffb08a')][Math.floor(rnd(i + y * 9) * 6)], h = .28 + .34 * rnd(i * 3 + y); mesh(new T.CylinderGeometry(.14, .14, h, 18), m, [x0 - .25 + i * .44, y + .05 + h / 2, -6.5], s); } }
+  bx(2.9, 2.2, .1, M('#2c2a2b'), [2.6, 4.6, -6.75]); bx(3.1, 2.4, .06, wd, [2.6, 4.6, -6.8]); for (let i = 0; i < 5; i++) { bx(1.1 + .5 * rnd(i), .07, .02, cream, [2.1, 5.2 - i * .34, -6.68]); bx(.3, .07, .02, mango, [3.6, 5.2 - i * .34, -6.68]); } bx(1.5, .16, .02, pink, [2.6, 5.5, -6.68]);
+  // window with daylight on the right, plants
+  bx(2.3, 4.6, .1, new T.MeshBasicMaterial({ color: '#fff3d8' }), [6.1, 3.5, -6.6]); bx(.1, 4.6, .16, cream, [6.1, 3.5, -6.5]); bx(2.3, .1, .16, cream, [6.1, 3.9, -6.5]);
+  for (const [x, y, z, n] of [[4.5, 0, -5.4, 26], [-6.2, 0, -5, 26], [3.4, 1.6, -5, 10], [-4.6, 5.6, -6.4, 12]]) { mesh(new T.CylinderGeometry(.3 * (n > 20 ? 1.3 : .8), .22, .5, 20), pink, [x, y + .25, z], s); for (let i = 0; i < n; i++) { const l = mesh(new T.SphereGeometry(.2, 10, 8), green, [x + (rnd(i + x) - .5) * n * .055, y + .6 + rnd(i + 9 + x) * n * .075, z + (rnd(i + 5) - .5) * .7], s); l.scale.set(.5 + rnd(i), 1.5, .4); l.rotation.z = (rnd(i + 2) - .5) * 2.4; } }
+  for (const x of [-3.6, -.9, 1.9]) { mesh(new T.CylinderGeometry(.32, .32, .1, 24), x < -2 ? mango : pink, [x, 1.05, -3.1], s); mesh(new T.CylinderGeometry(.04, .04, 1, 10), dark, [x, .5, -3.1], s); mesh(new T.CylinderGeometry(.3, .3, .05, 24), dark, [x, .03, -3.1], s); }
+  const lamps = [-4.3, -1.7, .9, 3.5]; lamps.forEach((x, i) => { mesh(new T.CylinderGeometry(.015, .015, 3, 6), dark, [x, 7.7, -4], s); mesh(lathe([[.06, .5], [.14, .46], [.48, 0], [.45, 0]], 30), Object.assign((i % 2 ? pink : cream).clone(), { side: T.DoubleSide }), [x, 5.75, -4], s); const l = new T.PointLight('#ffc98a', 9, 0, 1.7); l.position.set(x, 5.6, -3.9); s.add(l); });
+  const sun = new T.DirectionalLight('#fff0d6', 1.5); sun.position.set(5, 7, 4); s.add(sun);
+  return (CAFE = backdrop(s, [...lamps.map((x) => [x, 5.72, -3.9, 46, '#ffd9a0']), [-6, 6.2, -6, 26, '#ffc98a'], [5.2, 5.9, -6, 30, '#fff0cf'], [6.7, 4.6, -6, 34, '#fff0cf'], [6.0, 2.6, -6, 28, '#ffe3b0']]));
+}
+function place(tex, o = {}) {   // the table everything stands on, with the blurred room behind it
+  const s = new T.Scene(); s.background = new T.Color(o.far || '#d3a57c'); s.environment = env; s.environmentIntensity = o.env ?? .42;
+  const bg = mesh(new T.PlaneGeometry(o.bw || 16.3, (o.bw || 16.3) * 1900 / 2700), new T.MeshBasicMaterial({ map: tex, toneMapped: false }), [o.bx || 0, o.by ?? 1.1, -9], s, false); bg.receiveShadow = false; s.bg = bg;
+  const wt = WOOD.clone(); wt.repeat.set(.5, .5); wt.needsUpdate = true; const top = mesh(new RoundedBoxGeometry(11, .3, 8.6, 5, .09), mat('#ffffff', { map: wt, roughness: .42, clearcoat: .35, clearcoatRoughness: .35 }), [0, -.15, 2.3], s, false); { const p = top.geometry.attributes.position, uv = top.geometry.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) * .42, p.getZ(i) * .42 + p.getY(i) * .42); }
+  const k = new T.SpotLight('#ffe9cf', o.key ?? 105, 0, .55, .7, 2); k.position.set(-3.2, 5.4, 4.2); k.target.position.set(0, .5, 0); k.castShadow = true; k.shadow.mapSize.set(1536, 1536); k.shadow.radius = 7; k.shadow.blurSamples = 16; k.shadow.bias = -.0004; k.shadow.camera.near = 2; k.shadow.camera.far = 14; s.add(k, k.target);
+  const r = new T.DirectionalLight('#ffd2a0', 1.5); r.position.set(4, 3, -4); s.add(r); return s;
+}
+const cafe = (o) => place(cafeRoom(), o);
+
+export { PAL, cafe, place, backdrop, WOOD, T, W, H, PINK, DEEP, INK, RED, B, data, font, cl, io, out, back, P, mix, rnd, R, mat, canvasTex, mesh, lathe, smooth, set, contact, mug, coffee, LW, LH, RB, LAB, FX, BX, drawLabel, bottle, face, glassMat, text3, outC, G, rr, pill, captions, cam, shoot, proj, RoundedBoxGeometry };
