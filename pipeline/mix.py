@@ -52,11 +52,34 @@ def whoosh():
     n=int(0.35*SR); tt=np.arange(n)/SR; x=rng.standard_normal(n); return lp(x,4)*np.sin(np.pi*tt/0.35)**2
 def buzzer():
     n=int(0.35*SR); tt=np.arange(n)/SR; return np.sign(np.sin(2*np.pi*110*tt))*0.5*np.exp(-tt*4)
-for i,o in enumerate(off):
+for i,o in enumerate(off if (sys.argv[2:] or [""])[0]!="ld4-3d" else []):
     if i: add(sfx,o-0.05,whoosh(),0.10)
     add(sfx,o+0.05,pop(),0.25)
+def bp(x,lo,hi):   # band-passed noise body for natural, non-tonal sounds
+    X=np.fft.rfft(x); f=np.fft.rfftfreq(len(x),1/SR); X*=np.exp(-((np.log(np.maximum(f,1))-np.log((lo*hi)**.5))/(np.log(hi/lo)/2))**4); y=np.fft.irfft(X,len(x)); return y/np.max(np.abs(y))
+def thud(d=0.28,f=95):
+    n=int(d*SR); tt=np.arange(n)/SR; return np.sin(2*np.pi*(f+60*np.exp(-tt*40))*tt)*np.exp(-tt*16)+0.5*bp(rng.standard_normal(n),200,1800)*np.exp(-tt*55)
+def clink(f=2300):
+    n=int(0.5*SR); tt=np.arange(n)/SR; return sum(a*np.sin(2*np.pi*f*k*tt)*np.exp(-tt*dd) for a,k,dd in ((.6,1,14),(.35,2.32,22),(.2,3.9,34)))+.5*bp(rng.standard_normal(n),2000,7000)*np.exp(-tt*120)
+def pour(d):
+    n=int(d*SR); tt=np.arange(n)/SR; y=bp(rng.standard_normal(n),350,2600)*(0.55+0.45*lp(np.abs(rng.standard_normal(n)),900)/0.8)
+    for _ in range(int(d*16)):   # small bubbles
+        at=rng.uniform(0,d-.08); k=int(.06*SR); u=np.arange(k)/SR; f=rng.uniform(420,980); j=int(at*SR); y[j:j+k]+=rng.uniform(.25,.7)*np.sin(2*np.pi*(f+3500*u)*u)*np.exp(-u*70)
+    return y*np.minimum(1,tt/.05)*np.minimum(1,(d-tt)/.25)
+def slide(d=0.35):
+    n=int(d*SR); tt=np.arange(n)/SR; return bp(rng.standard_normal(n),900,4500)*np.sin(np.pi*tt/d)**2
+def hush(a,b,g=0.12):   # drop the music between two times
+    env=np.interp(t,[a-.12,a,b,b+.12],[1,g,g,1]); mus[:]=mus*env
 CUES=sys.argv[2] if len(sys.argv)>2 else "dyk1"
-if CUES=="ld4":   # --- Label Decoder #4 (coffee creamer) cues, match decoder.py ---
+if CUES=="ld4-3d":   # --- Label Decoder #4, 3D film (film3d/film.js): material sounds on the frame of contact ---
+    o=off; add(sfx,0,pour(3.3),0.22); add(sfx,o[0]+2.05,thud(),0.3)
+    add(sfx,o[1]+1.02,slide(.25),0.22); add(sfx,o[1]+1.55,whoosh(),0.12); add(sfx,o[1]+1.97,thud(.35,80),0.55)
+    add(sfx,o[1]+3.05,thud(),0.35); add(sfx,o[1]+3.05,clink(2100),0.14); add(sfx,o[1]+3.68,thud(.2,130),0.35); add(sfx,o[1]+3.68,clink(3100),0.10); add(sfx,o[1]+4.4,thud(),0.4); add(sfx,o[1]+4.4,clink(1700),0.14)
+    add(sfx,o[2]-.05,whoosh(),0.10); add(sfx,o[2]+.75,slide(.6),0.12); add(sfx,o[2]+1.6,slide(1.1),0.10); add(sfx,o[2]+3.55,ding(),0.13); add(sfx,o[2]+5.2,slide(.8),0.20); add(sfx,o[2]+6.15,thud(.2,140),0.25)
+    add(sfx,o[3]-.05,whoosh(),0.10); add(sfx,o[3]+.6,slide(1.2),0.10); add(sfx,o[3]+2.62,ding(),0.13); add(sfx,o[3]+3.95,whoosh(),0.10); add(sfx,o[3]+4.75,ding(),0.10)
+    add(sfx,o[4],whoosh(),0.12); hush(o[4]+.85,o[4]+1.5); add(sfx,o[4]+1.52,thud(.5,65),0.9)
+    add(sfx,o[5]+.5,ding(),0.16); add(sfx,o[5]+1.2,pop(),0.18)
+elif CUES=="ld4":   # --- Label Decoder #4 (coffee creamer) cues, match decoder.py ---
     add(sfx,off[0]+2.1,buzzer(),0.14)
     add(sfx,off[1]+1.2,buzzer(),0.2)
     for st in (3.05,3.68,4.4): add(sfx,off[1]+st,pop(),0.2)

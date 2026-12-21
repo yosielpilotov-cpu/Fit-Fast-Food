@@ -10,3 +10,9 @@ __pycache__/
 cat.mp4
 dyk_s*.mp4
 silent.mp4
+node_modules/
+film3d/*.mp4
+film3d/*.log
+film3d/*.ttf
+film3d/data.json
+st_*.jpg

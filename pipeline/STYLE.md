@@ -28,13 +28,17 @@ Brand slogans from the site you can use: "Eat clean. Live fit. No excuses." / "Y
 
 Narration: ElevenLabs voice Bonnie (2W2xusOcCwn9c7fnu1IO), model eleven_v4, 1 take.
 
+## 3D film version (film3d/, made on owner request 2026-12-21: "best quality possible")
+Own three.js code rendered with headless Chrome (no GPU needed, ~0.8 s per frame). `film3d/film.js` holds the pink studio set, props (mug, creamer bottle with a real ingredient label, magnifier with a live zoom, glasses, sugar, 3D text) and one shot per scene; `make.sh` renders, then concat f3_s0..4 + dc_s5 (end card) + audio_en.wav at crf 19. Plan each shot first: movement (wind-up, landing), light (one bright hero), camera (one eased move), sound (material sounds on the exact contact frame, music hush before the payoff; cue set `ld4-3d` in mix.py). Keep props above y=1300 so captions stay clear.
+The third-party "Director" skill (mahaanconsulting.com) inspired the method; its program was not run and none of its code is stored here.
+
 ## Topics done
 - 2026-12-18 | Label Decoder #1: maltodextrin, natural flavors, azodicarbonamide, sugar aliases | videos/label-decoder-1.mp4
 - 2026-12-18 | Healthy or Not (granola bars, flavored yogurt, fat-free, bottled smoothies) | videos/healthy-or-not.mp4
 - 2026-12-19 | Label Decoder #2: "uncured" deli turkey (cultured celery powder = natural nitrite source, carrageenan, processed meat/WHO) | videos/label-decoder-2.mp4
 - 2026-12-19 | Did You Know #1: fiber (fewer than 1 in 10 US adults get enough; 21-38 g/day; full, regular, cholesterol) | videos/did-you-know-1-fiber.mp4
 - 2026-12-20 | Label Decoder #3: "low sugar" protein bar (maltitol = sugar alcohol: gas/bloating/laxative effect in some people; chicory root fiber = added fiber, can cause gas) | videos/label-decoder-3-protein-bar.mp4 (re-cut without the meal-prep scene, 30 s)
-- 2026-12-21 | Label Decoder #4: coffee creamer (often no cream: water, sugar, vegetable oil; sodium caseinate = milk protein, allowed in "non-dairy" per 21 CFR 101.4(d); dipotassium phosphate = mineral salt, anti-curdling) | videos/label-decoder-4-coffee-creamer.mp4
+- 2026-12-21 | Label Decoder #4: coffee creamer (often no cream: water, sugar, vegetable oil; sodium caseinate = milk protein, allowed in "non-dairy" per 21 CFR 101.4(d); dipotassium phosphate = mineral salt, anti-curdling) | videos/label-decoder-4-coffee-creamer.mp4 (flat) and videos/label-decoder-4-coffee-creamer-3d.mp4 (3D version, the better one)
 
 ## Viral playbook (from analysing @seedoilscout, 595K followers, and other viral food-label creators, Dec 2026)
 Their top reels: 12.8M (real fish-farm footage, hook "Name a food worse than…"), 1.2M (oil being poured, caption "text this to your friend when they ask for lunch at…"), 1.1M (comedy song parody), 369K (leaked kitchen footage of a chain restaurant's grills). Common patterns, applied to Fit Fast Food:
