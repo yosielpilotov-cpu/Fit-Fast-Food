@@ -62,6 +62,28 @@ def caption(c, s, t, dur, y=1460, size=64):
             x += ww; k += 1
 KEYWORDS = set()
 
+# optional word-synced captions: CAP_PAGES[scene] = [(page_text, [start second of each word, scene time]), ...]
+# only the current page is on screen, so the type can be bigger (see decoder.py: pages())
+CAP_PAGES = {}
+def caption_pages(c, pages, t, y=1430, size=78):
+    cur = None
+    for s, ts in pages:
+        if t >= ts[0]: cur = (s, ts)
+    if not cur: return
+    s, ts = cur; lines = wrap(c, s, size, 980); lh = size*1.28; y0 = y - (len(lines)-1)*lh/2; k = 0
+    for i, ln in enumerate(lines):
+        c.select_font_face(SANS, 0, cairo.FONT_WEIGHT_BOLD); c.set_font_size(size)
+        x = W/2 - c.text_extents(ln)[4]/2; yy = y0 + i*lh
+        for wd in ln.split():
+            ww = c.text_extents(wd+" ")[4]; w = c.text_extents(wd)[4]
+            if t >= ts[k]:
+                p = 0.6 + 0.4*back((t-ts[k]+0.03)/0.15); cx, cy = x+w/2, yy-size*0.35
+                key = any(ch.isdigit() for ch in wd) or wd.strip('?¿.,"!:').upper() in KEYWORDS
+                c.save(); c.translate(cx, cy); c.scale(p, p); c.translate(-cx, -cy)
+                if key: c.set_source_rgb(*ORANGE); rrect(c, x-9, yy-size*0.93, w+18, size*1.2, 16); c.fill()
+                c.set_source_rgb(*((1, 1, 1) if key else INK)); c.move_to(x, yy); c.show_text(wd); c.restore()
+            x += ww; k += 1
+
 # ---------- illustrations ----------
 def sugar_cube(c, x, y, s=60, a=1):
     c.save(); c.translate(x, y)
@@ -295,9 +317,10 @@ def render(lang, tl, idx, out):
     for i in range(n):
         t = i/FPS; s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(s)
         SCENES[idx](c, t, d, dur, L)
-        if idx < len(L["caps"]) and L["caps"][idx]: caption(c, L["caps"][idx], max(0, t-lead), dur, y=1430)
-        # quick slide-in from white at start
-        if t < 0.12: c.set_source_rgba(1, 1, 1, 1-t/0.12); c.paint()
+        if idx in CAP_PAGES: caption_pages(c, CAP_PAGES[idx], t)
+        elif idx < len(L["caps"]) and L["caps"][idx]: caption(c, L["caps"][idx], max(0, t-lead), dur, y=1430)
+        # quick slide-in from white at start (not on the first scene: frame 0 is the feed preview)
+        if t < 0.12 and idx > 0: c.set_source_rgba(1, 1, 1, 1-t/0.12); c.paint()
         s.flush(); p.stdin.write(bytes(s.get_data()))
     p.stdin.close()
     if p.wait() == 0: os.replace(tmp, out)
@@ -306,7 +329,8 @@ def still(lang, idx, t, out):
     L = LANG[lang]; KEYWORDS.clear(); KEYWORDS.update(L["keys"])
     s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(s)
     SCENES[idx](c, t, 4, 3, L)
-    if idx < len(L["caps"]) and L["caps"][idx]: caption(c, L["caps"][idx], t, 3, y=1430)
+    if idx in CAP_PAGES: caption_pages(c, CAP_PAGES[idx], t)
+    elif idx < len(L["caps"]) and L["caps"][idx]: caption(c, L["caps"][idx], t, 3, y=1430)
     s.write_to_png(out)
 
 if __name__ == "__main__":

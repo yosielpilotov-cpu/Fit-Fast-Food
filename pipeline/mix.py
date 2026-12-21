@@ -56,7 +56,15 @@ for i,o in enumerate(off):
     if i: add(sfx,o-0.05,whoosh(),0.10)
     add(sfx,o+0.05,pop(),0.25)
 CUES=sys.argv[2] if len(sys.argv)>2 else "dyk1"
-if CUES=="ld3":   # --- Label Decoder #3 (protein bar) cues, match decoder.py ---
+if CUES=="ld4":   # --- Label Decoder #4 (coffee creamer) cues, match decoder.py ---
+    add(sfx,off[0]+2.1,buzzer(),0.14)
+    add(sfx,off[1]+1.2,buzzer(),0.2)
+    for st in (3.05,3.68,4.4): add(sfx,off[1]+st,pop(),0.2)
+    add(sfx,off[2]+1.45,whoosh(),0.08); add(sfx,off[2]+3.55,ding(),0.15); add(sfx,off[2]+6.4,pop(),0.22)
+    add(sfx,off[3]+0.7,whoosh(),0.08); add(sfx,off[3]+2.65,ding(),0.15); add(sfx,off[3]+4.2,pop(),0.18); add(sfx,off[3]+4.9,ding(),0.12)
+    add(sfx,off[4]+1.5,buzzer(),0.22)
+    add(sfx,off[5]+0.5,ding(),0.2); add(sfx,off[5]+1.2,pop(),0.2)
+elif CUES=="ld3":   # --- Label Decoder #3 (protein bar) cues, match decoder.py ---
     add(sfx,off[0]+0.3,pop(),0.2); add(sfx,off[0]+1.2,pop(),0.2); add(sfx,off[0]+3.4,buzzer(),0.16)
     add(sfx,off[1]+1.5,whoosh(),0.08); add(sfx,off[1]+2.8,ding(),0.15)
     add(sfx,off[1]+3.9,pop(),0.15); add(sfx,off[1]+5.1,pop(),0.15)

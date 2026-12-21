@@ -4,6 +4,7 @@ Vertical 1080x1920, 30 fps, ~35-45 s, English. Brand: pink #E59FA2 on white, Pop
 Core message: many "healthy" foods aren't; our meal preps are real ingredients, no additives and, above all, BALANCED.
 
 - food.py: scenes + helpers (word-by-word pop captions with pink keyword pills, illustrations, meal-prep tray with VEGGIES/PROTEIN/CARBS tags, logo end card). Usage: `python3 food.py stills en 0:2 ...`, `python3 food.py video en 0 1 2 ...` (reads tl_en.json).
+- F.CAP_PAGES (decoder.py `pages()`): word-synced captions from the ElevenLabs word timestamps, one sentence per page, bigger type. Preferred over the evenly paced `caps`. mix.py cue set for LD#4: `python3 mix.py en ld4`.
 - tl.py: SEG = per-line (start, end) seconds from the narration (find with `ffmpeg -af silencedetect=noise=-40dB:d=0.18`, longest pauses = line breaks); writes tl_en.json and voice_en.wav. Expects en.mp3.
 - mix.py: original upbeat music (104 BPM marimba/bass/clap/shaker) + pops/whooshes/dings/buzzer keyed to scene offsets + voice ducking -> audio_en.wav.
 - decoder.py: set SERIES (episode number); make_decode(word, trans, extra, t0, t_tr, ctx) times the typing/translation to the narration; F.BEN_T0/BEN_DT time the meal-prep checklist; LANG question/follow add the comment-bait pill + "Follow for more Label Decoders" on the end card. Any number of scenes works (captions skip empty strings; tl.py lead/tail adapt).
@@ -33,6 +34,7 @@ Narration: ElevenLabs voice Bonnie (2W2xusOcCwn9c7fnu1IO), model eleven_v4, 1 ta
 - 2026-12-19 | Label Decoder #2: "uncured" deli turkey (cultured celery powder = natural nitrite source, carrageenan, processed meat/WHO) | videos/label-decoder-2.mp4
 - 2026-12-19 | Did You Know #1: fiber (fewer than 1 in 10 US adults get enough; 21-38 g/day; full, regular, cholesterol) | videos/did-you-know-1-fiber.mp4
 - 2026-12-20 | Label Decoder #3: "low sugar" protein bar (maltitol = sugar alcohol: gas/bloating/laxative effect in some people; chicory root fiber = added fiber, can cause gas) | videos/label-decoder-3-protein-bar.mp4 (re-cut without the meal-prep scene, 30 s)
+- 2026-12-21 | Label Decoder #4: coffee creamer (often no cream: water, sugar, vegetable oil; sodium caseinate = milk protein, allowed in "non-dairy" per 21 CFR 101.4(d); dipotassium phosphate = mineral salt, anti-curdling) | videos/label-decoder-4-coffee-creamer.mp4
 
 ## Viral playbook (from analysing @seedoilscout, 595K followers, and other viral food-label creators, Dec 2026)
 Their top reels: 12.8M (real fish-farm footage, hook "Name a food worse than…"), 1.2M (oil being poured, caption "text this to your friend when they ask for lunch at…"), 1.1M (comedy song parody), 369K (leaked kitchen footage of a chain restaurant's grills). Common patterns, applied to Fit Fast Food:
