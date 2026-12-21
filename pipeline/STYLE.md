@@ -32,13 +32,23 @@ Narration: ElevenLabs voice Bonnie (2W2xusOcCwn9c7fnu1IO), model eleven_v4, 1 ta
 Own three.js code rendered with headless Chrome (no GPU needed, ~0.8 s per frame). `film3d/film.js` holds the pink studio set, props (mug, creamer bottle with a real ingredient label, magnifier with a live zoom, glasses, sugar, 3D text) and one shot per scene; `make.sh` renders, then concat f3_s0..4 + dc_s5 (end card) + audio_en.wav at crf 19. Plan each shot first: movement (wind-up, landing), light (one bright hero), camera (one eased move), sound (material sounds on the exact contact frame, music hush before the payoff; cue set `ld4-3d` in mix.py). Keep props above y=1300 so captions stay clear.
 The third-party "Director" skill (mahaanconsulting.com) inspired the method; its program was not run and none of its code is stored here.
 
+## Kinetic 3D cut (film3d/film_k.js, owner request 2026-12-21; current best quality)
+Same 3D set, re-directed with the kinetic-cut-video, hook-writer, short-form-video-script and instagram-reels-publishing skills. `make_k.sh` builds it (~10 min). Rules that worked:
+- Storyboard first (storyboard.md): shot lengths, framing, colour flood and word entrance must all vary. 16 shots in 27 s.
+- The approved music is exactly 110 BPM and starts on a beat: put every cut and key spoken word on that grid (voice_k.py moves each phrase), and a material sound on every hit (mix_k.py).
+- Honest hook readable with sound off on frame 0; the last 0.3 s dissolves into frame 0 so the Reel loops.
+- Instagram safe zone: nothing important above y=250 or below y=1570.
+- Real motion blur (sub-frame renders) only where things move fast; flash, colour split and punch only on hits.
+- Finish with the skill's QA report (still time per shot, sound at each cut).
+kit.js = reusable props and helpers for the next episodes.
+
 ## Topics done
 - 2026-12-18 | Label Decoder #1: maltodextrin, natural flavors, azodicarbonamide, sugar aliases | videos/label-decoder-1.mp4
 - 2026-12-18 | Healthy or Not (granola bars, flavored yogurt, fat-free, bottled smoothies) | videos/healthy-or-not.mp4
 - 2026-12-19 | Label Decoder #2: "uncured" deli turkey (cultured celery powder = natural nitrite source, carrageenan, processed meat/WHO) | videos/label-decoder-2.mp4
 - 2026-12-19 | Did You Know #1: fiber (fewer than 1 in 10 US adults get enough; 21-38 g/day; full, regular, cholesterol) | videos/did-you-know-1-fiber.mp4
 - 2026-12-20 | Label Decoder #3: "low sugar" protein bar (maltitol = sugar alcohol: gas/bloating/laxative effect in some people; chicory root fiber = added fiber, can cause gas) | videos/label-decoder-3-protein-bar.mp4 (re-cut without the meal-prep scene, 30 s)
-- 2026-12-21 | Label Decoder #4: coffee creamer (often no cream: water, sugar, vegetable oil; sodium caseinate = milk protein, allowed in "non-dairy" per 21 CFR 101.4(d); dipotassium phosphate = mineral salt, anti-curdling) | videos/label-decoder-4-coffee-creamer.mp4 (flat) and videos/label-decoder-4-coffee-creamer-3d.mp4 (3D version, the better one)
+- 2026-12-21 | Label Decoder #4: coffee creamer (often no cream: water, sugar, vegetable oil; sodium caseinate = milk protein, allowed in "non-dairy" per 21 CFR 101.4(d); dipotassium phosphate = mineral salt, anti-curdling) | videos/label-decoder-4-coffee-creamer.mp4 (flat) and videos/label-decoder-4-coffee-creamer-3d.mp4 (3D) and videos/label-decoder-4-coffee-creamer-kinetic.mp4 (kinetic 3D cut, 27 s, the best one)
 
 ## Viral playbook (from analysing @seedoilscout, 595K followers, and other viral food-label creators, Dec 2026)
 Their top reels: 12.8M (real fish-farm footage, hook "Name a food worse than…"), 1.2M (oil being poured, caption "text this to your friend when they ask for lunch at…"), 1.1M (comedy song parody), 369K (leaked kitchen footage of a chain restaurant's grills). Common patterns, applied to Fit Fast Food:

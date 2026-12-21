@@ -16,3 +16,7 @@ pipeline/film3d/*.log
 pipeline/film3d/*.ttf
 pipeline/film3d/data.json
 st_*.jpg
+pipeline/film3d/data_k.json
+pipeline/film3d/info.json
+pipeline/film3d/k.txt
+pipeline/film3d/qa_report.txt
