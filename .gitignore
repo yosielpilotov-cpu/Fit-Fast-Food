@@ -21,3 +21,5 @@ pipeline/film3d/info.json
 pipeline/film3d/k.txt
 pipeline/film3d/qa_report.txt
 pipeline/film3d/nohup.out
+pipeline/film3d/data_*.json
+pipeline/film3d/sheet*.jpg

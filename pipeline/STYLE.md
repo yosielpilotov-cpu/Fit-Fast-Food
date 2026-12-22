@@ -42,6 +42,9 @@ Same 3D set, re-directed with the kinetic-cut-video, hook-writer, short-form-vid
 - Finish with the skill's QA report (still time per shot, sound at each cut).
 kit.js = reusable props and helpers for the next episodes.
 
+### LD#5 files (2026-12-22, first calmer-pace episode): template for the next ones
+film_ld5.js + index_ld5.html (sets window.DATA) + voice_ld5.py (auto-places each phrase's key word on the beat/half-beat with >=0.32 s of air, merges spelled letters like "E. D. T. A." into one caption word; needs words_ld5.json = ElevenLabs word timestamps) + mix_ld5.py + make_ld5.sh + storyboard_ld5.md. `PAGE=index_ld5.html node render_k.mjs still ...` renders stills; `NOCAP=1` hides captions (cover). New reusable kit.js props: stream(col), makeLabel({front, rows}) for any wrap label, dressingBottle(L), labelY(b, py), magnifier() with .aim(x, y, z, bottle), saladBowl(), vial(), bacterium(col), kitchenRoom()/kitchen().
+
 ### Situational backgrounds (owner, 2026-12-21; applies to every new episode)
 The food is shown in the place where people really meet it; the coffee creamer is in a coffee shop. Build that place in 3D for each episode: protein bar or shake = gym, salad dressing = home kitchen, deli turkey = sandwich counter, cereal = breakfast table, yogurt = supermarket fridge, etc.
 - How: write a room like `cafeRoom()` in kit.js, pass it to `backdrop(room, bulbs)` (renders once and blurs it like a real lens, with bokeh on the lamps), then `place(tex, {bx})` gives a wooden table with the room behind. `cafe()` is ready to reuse. Shift `bx` per shot so each angle shows another part of the room.
@@ -68,6 +71,8 @@ LD#4 kinetic (16 shots, 27 s) is the fast test: compare its watch time with late
 - 2026-12-19 | Did You Know #1: fiber (fewer than 1 in 10 US adults get enough; 21-38 g/day; full, regular, cholesterol) | videos/did-you-know-1-fiber.mp4
 - 2026-12-20 | Label Decoder #3: "low sugar" protein bar (maltitol = sugar alcohol: gas/bloating/laxative effect in some people; chicory root fiber = added fiber, can cause gas) | videos/label-decoder-3-protein-bar.mp4 (re-cut without the meal-prep scene, 30 s)
 - 2026-12-21 | Label Decoder #4: coffee creamer (often no cream: water, sugar, vegetable oil; sodium caseinate = milk protein, allowed in "non-dairy" per 21 CFR 101.4(d); dipotassium phosphate = mineral salt, anti-curdling) | videos/label-decoder-4-coffee-creamer.mp4 (flat) and videos/label-decoder-4-coffee-creamer-3d.mp4 (3D) and videos/label-decoder-4-coffee-creamer-kinetic.mp4 (kinetic 3D cut, 27 s) and videos/label-decoder-4-coffee-creamer-cafe.mp4 (same cut + wider palette + coffee-shop background: the CURRENT REFERENCE)
+
+- 2026-12-22 | Label Decoder #5: bottled salad dressing (calcium disodium EDTA = preservative that binds metals so the oil doesn't go rancid, FDA max 75 ppm in dressings; same compound as the lead-poisoning drug edetate calcium disodium; xanthan gum = thickener made by bacterial fermentation of sugar) | videos/label-decoder-5-salad-dressing.mp4 (calmer 3D cut, 9 shots, 33 s, kitchen backdrop)
 
 ## Viral playbook (from analysing @seedoilscout, 595K followers, and other viral food-label creators, Dec 2026)
 Their top reels: 12.8M (real fish-farm footage, hook "Name a food worse than…"), 1.2M (oil being poured, caption "text this to your friend when they ask for lunch at…"), 1.1M (comedy song parody), 369K (leaked kitchen footage of a chain restaurant's grills). Common patterns, applied to Fit Fast Food:

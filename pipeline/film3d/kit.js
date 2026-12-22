@@ -8,7 +8,7 @@ import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
 const B = 60 / 110, W = 1080, H = 1920, PINK = '#e59fa2', DEEP = '#db858f', INK = '#383335', RED = '#e03833';
 // extended palette (owner, 2026-12-21): [wall, floor] pairs for set(...PAL.x); brand pink stays the anchor
 const PAL = { pink: ['#f6c3c4', '#f8cfcd'], mint: ['#a5dcc6', '#b5e4d1'], lilac: ['#c6b3ec', '#d2c2f1'], peach: ['#ffb08a', '#ffbf9d'], sky: ['#8fc9ec', '#a4d5f1'], mango: ['#efb93a', '#f4c552'], cream: ['#fff1df', '#fff5e8'], berry: ['#b8365c', '#c4466a'], plum: ['#3d2434', '#4a2c3e'] };
-const data = await (await fetch('data_k.json')).json(); const KEYS = new Set(data.keys);
+const data = await (await fetch(window.DATA || 'data_k.json')).json(); const KEYS = new Set(data.keys);   // per-episode captions: window.DATA set in the episode's html
 await document.fonts.load('700 60px Pop');
 const font = new Font(await new TTFLoader().loadAsync('Poppins-Bold.ttf'));
 const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), io = (x) => (x = cl(x), x * x * x * (x * (6 * x - 15) + 10)), out = (x) => 1 - (1 - cl(x)) ** 3;
@@ -152,4 +152,81 @@ function place(tex, o = {}) {   // the table everything stands on, with the blur
 }
 const cafe = (o) => place(cafeRoom(), o);
 
-export { PAL, cafe, place, backdrop, WOOD, T, W, H, PINK, DEEP, INK, RED, B, data, font, cl, io, out, back, P, mix, rnd, R, mat, canvasTex, mesh, lathe, smooth, set, contact, mug, coffee, LW, LH, RB, LAB, FX, BX, drawLabel, bottle, face, glassMat, text3, outC, G, rr, pill, captions, cam, shoot, proj, RoundedBoxGeometry };
+// ---------- reusable from LD#5 on (dressing episode, 2026-12-22) ----------
+function stream(col = '#fff4e4') {   // liquid ribbon along a curve, with travelling thickness ripples (moved here from film_k.js)
+  const m = mesh(new T.BufferGeometry(), mat(col, { roughness: .18, clearcoat: 1 })); m.pour = (pts, t, r0 = .052, r1 = .032, flare = 14) => { const c = new T.CatmullRomCurve3(pts.map((p) => new T.Vector3(...p))), N = 80, K = 22, g = new T.TubeGeometry(c, N, 1, K), q = g.attributes.position, v = new T.Vector3(), o = [...Array(N + 1)].map((_, i) => c.getPointAt(i / N));
+    for (let i = 0; i < q.count; i++) { const ri = Math.floor(i / (K + 1)), f = ri / N, k = mix(r0, r1, Math.sqrt(f)) * (1 + .09 * Math.sin(f * 24 - t * 26) + .05 * Math.sin(f * 41 - t * 37)) * (1 + (f > .95 ? (f - .95) * flare : 0)); v.fromBufferAttribute(q, i).sub(o[ri]).multiplyScalar(k).add(o[ri]); q.setXYZ(i, v.x, v.y, v.z); } g.computeVertexNormals(); m.geometry.dispose(); m.geometry = g; }; return m;
+}
+// generic wrap-around label: front panel at u=.25, ingredient panel at u=.75 (same layout as the creamer label)
+// rows: [text, y, key]; draw(hl) highlights key rows, hl = {rowIndex: progress 0..1}
+function makeLabel({ lw = 3072, lh = 1050, bg = PINK, front, rows, size = 74, keySize = 84 }) {
+  const L = canvasTex(lw, lh), fx = lw * .25, bx = lw * .75; L.lw = lw; L.lh = lh; L.bx = bx; L.rows = rows;
+  L.draw = (hl = {}) => { const g = L.g; g.fillStyle = bg; g.fillRect(0, 0, lw, lh); g.fillStyle = '#fff6ef'; g.fillRect(0, 0, lw, 24); g.fillRect(0, lh - 24, lw, 24); g.textAlign = 'center'; front(g, fx, lw, lh);
+    g.fillStyle = '#fffdfa'; g.beginPath(); g.roundRect(bx - 600, 70, 1200, 910, 40); g.fill(); g.strokeStyle = INK; g.lineWidth = 9; g.stroke(); g.fillStyle = INK; g.font = '700 86px Pop'; g.fillText('INGREDIENTS', bx, 170); g.fillRect(bx - 520, 196, 1040, 8);
+    rows.forEach(([s, y, k], i) => { g.font = `700 ${k ? keySize : size}px Pop`; const w = g.measureText(s).width, p = hl[i] || 0; if (p > 0) { g.fillStyle = '#f3b0b5'; g.beginPath(); g.roundRect(bx - w / 2 - 22, y - 76, (w + 44) * p, 102, 20); g.fill(); } g.fillStyle = k ? INK : '#8d8587'; g.fillText(s, bx, y); }); L.x.needsUpdate = true; };
+  return L;
+}
+// tall salad-dressing bottle: clear plastic, amber dressing with herb flecks, wrap label, pink flip cap
+function dressingBottle(L, { fill = '#e9a23b' } = {}) {
+  const g = new T.Group(), R0 = .43, H0 = .92, CY = .74, fl = canvasTex(512, 512); fl.g.fillStyle = fill; fl.g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 900; i++) { fl.g.fillStyle = ['#7c8f2c', '#5d6b1f', '#b5341f', '#f7e6c0'][i % 4]; const r = 1 + 3 * rnd(i + 3); fl.g.beginPath(); fl.g.ellipse(512 * rnd(i), 512 * rnd(i + 700), r * 1.8, r, rnd(i + 9) * 3, 0, 7); fl.g.fill(); }
+  const prof = [[0, .01], [.4, .01], ...smooth([[.425, .02], [.44, .06], [.445, .12], [.445, 1.3], [.43, 1.48], [.33, 1.72], [.2, 1.95], [.17, 2.1], [.17, 2.22]], 60), [.14, 2.22]];
+  mesh(lathe(prof), glassMat(), [0, 0, 0], g, false);
+  mesh(lathe([[0, .04], [.42, .04], [.425, 1.28], [.41, 1.46], [.31, 1.68], [.24, 1.78], [0, 1.78]]), mat('#ffffff', { map: fl.x, roughness: .12, clearcoat: 1, transparent: true, opacity: .93 }), [0, 0, 0], g);
+  g.lab = mesh(new T.CylinderGeometry(R0 + .012, R0 + .012, H0, 128, 1, true), mat('#fff', { map: L.x, roughness: .42, clearcoat: .35 }), [0, CY, 0], g);
+  const cap = mat(DEEP, { roughness: .35, clearcoat: .5 }); mesh(lathe([[.16, 2.16], [.205, 2.16], [.215, 2.19], [.215, 2.42], [.19, 2.45], [.07, 2.47], [.06, 2.55], [.035, 2.55], [.035, 2.4]]), cap, [0, 0, 0], g);
+  for (let i = 0; i < 32; i++) { const a = i / 32 * Math.PI * 2, r = mesh(new T.BoxGeometry(.012, .16, .016), cap, [.216 * Math.cos(a), 2.3, .216 * Math.sin(a)], g, false); r.rotation.y = -a; }
+  contact(.8, g); g.R = R0 + .012; g.H = H0; g.CY = CY; g.L = L; g.spout = 2.55; return g;   // face(g, 1) shows the ingredient panel
+}
+const labelY = (b, py) => b.CY + (b.L.lh / 2 - py + 28) * (b.H / b.L.lh);   // world y of a label text row
+function magnifier() {   // brass loupe with a live zoom of the label behind it: aim(x, y, z, bottle) after shoot()
+  const mg = new T.Group(), lens = canvasTex(512, 512), met = mat('#3a3437', { metalness: .6, roughness: .25, clearcoat: 1 }), gold = mat('#e7b7a0', { metalness: 1, roughness: .2 });
+  mesh(new T.TorusGeometry(.235, .026, 20, 80), gold, [0, 0, 0], mg); const h = new T.Group(); h.rotation.z = Math.PI / 4; mg.add(h); mesh(new T.CylinderGeometry(.02, .02, .1, 20), gold, [0, -.3, 0], h); mesh(new T.CapsuleGeometry(.038, .3, 8, 20), met, [0, -.52, 0], h);
+  mesh(new T.CircleGeometry(.23, 64), new T.MeshBasicMaterial({ map: lens.x, toneMapped: false }), [0, 0, 0], mg, false); mesh(new T.RingGeometry(.17, .2, 40, 1, 1.9, .9), new T.MeshBasicMaterial({ color: '#fff', transparent: true, opacity: .75 }), [0, 0, .004], mg, false);
+  mg.aim = (x, y, z, b) => { mg.visible = true; mg.position.set(x, y, z); const L = b.L, o = cam.position.clone().sub(b.position), d = new T.Vector3(x, y, z).sub(cam.position), RB = b.R, A = d.x * d.x + d.z * d.z, BB = 2 * (o.x * d.x + o.z * d.z), C = o.x * o.x + o.z * o.z - RB * RB, D = BB * BB - 4 * A * C, k = D > 0 ? (-BB - Math.sqrt(D)) / (2 * A) : 1, hx = o.x + d.x * k, hy = o.y + d.y * k, hz = o.z + d.z * k, px = L.lw / (2 * Math.PI), cx = L.lw * (.25 + (b.rotation.y + Math.PI / 2) / (2 * Math.PI)) + Math.atan2(hx, hz) * px, cy = L.lh / 2 - (hy - b.CY) * (L.lh / b.H), r = .23 * (L.lw / (2 * Math.PI * RB)) / 1.5;
+    const g = lens.g; g.fillStyle = '#fff3e2'; g.fillRect(0, 0, 512, 512); const sx = ((cx - r) % L.lw + L.lw) % L.lw; g.drawImage(L.c, sx, cy - r, 2 * r, 2 * r, 0, 0, 512, 512); lens.x.needsUpdate = true; };
+  return mg;
+}
+function saladBowl() {   // white bowl of greens, tomatoes and cucumber
+  const g = new T.Group(); mesh(lathe([[0, .02], [.55, .02], ...smooth([[.62, .05], [.9, .22], [1.12, .5], [1.2, .62]], 20), [1.16, .63], ...smooth([[1.08, .52], [.85, .26], [.55, .12], [0, .1]], 20)]), mat('#fffaf6', { roughness: .2, clearcoat: 1, side: T.DoubleSide }), [0, 0, 0], g); contact(1.4, g);
+  const greens = [mat('#6aa84f', { roughness: .55, sheen: .6 }), mat('#93c45c', { roughness: .55 }), mat('#4d8a3a', { roughness: .55 })], leaf = new T.SphereGeometry(.26, 18, 12);
+  for (let i = 0; i < 46; i++) { const a = rnd(i) * 6.283, r = Math.sqrt(rnd(i + 50)) * .92, l = mesh(leaf, greens[i % 3], [r * Math.cos(a), .42 + .22 * (1 - r) + .12 * rnd(i + 7), r * Math.sin(a)], g); l.scale.set(1.1, .22, .75); l.rotation.set((rnd(i + 2) - .5) * 1.4, a, (rnd(i + 4) - .5) * 1.2); }
+  for (let i = 0; i < 7; i++) { const a = i * 2.4 + .4, r = .25 + .5 * rnd(i + 30); mesh(new T.SphereGeometry(.1, 20, 14), mat('#e0402f', { roughness: .18, clearcoat: 1 }), [r * Math.cos(a), .66 + .05 * rnd(i), r * Math.sin(a)], g); }
+  for (let i = 0; i < 6; i++) { const a = i * 1.9 + 1, r = .2 + .55 * rnd(i + 60), c = mesh(new T.CylinderGeometry(.11, .11, .035, 24), mat('#cfe8a8', { roughness: .4 }), [r * Math.cos(a), .66, r * Math.sin(a)], g); c.rotation.set(.4 * rnd(i), 0, .5 * rnd(i + 1)); mesh(new T.TorusGeometry(.11, .012, 6, 30), mat('#3f7a2c'), [0, 0, 0], c, false).rotation.x = Math.PI / 2; }
+  return g;
+}
+function vial() {   // small glass medicine vial with an aluminium crimp cap and a plain label (no real product)
+  const g = new T.Group(); mesh(lathe([[0, .005], [.27, .005], ...smooth([[.29, .03], [.3, .1], [.3, .78], [.27, .88], [.16, .95], [.15, 1.0]], 30), [.13, 1.0]]), glassMat(), [0, 0, 0], g, false);
+  mesh(lathe([[0, .03], [.285, .03], [.285, .7], [0, .7]]), mat('#eef7ff', { transparent: true, opacity: .5, roughness: .05, clearcoat: 1 }), [0, 0, 0], g);
+  const l = canvasTex(512, 256); l.g.fillStyle = '#fff'; l.g.fillRect(0, 0, 512, 256); l.g.fillStyle = PINK; l.g.fillRect(0, 30, 512, 50); l.g.fillStyle = INK; for (let i = 0; i < 4; i++) l.g.fillRect(90, 115 + i * 30, 200 + 120 * rnd(i), 12);
+  mesh(new T.CylinderGeometry(.305, .305, .38, 64, 1, true), mat('#fff', { map: l.x, roughness: .5 }), [0, .38, 0], g);
+  mesh(new T.CylinderGeometry(.19, .19, .16, 48), mat('#cfd5da', { metalness: .9, roughness: .25 }), [0, 1.04, 0], g); mesh(new T.CylinderGeometry(.15, .15, .05, 48), mat('#8fc9ec', { roughness: .4 }), [0, 1.14, 0], g); contact(.45, g); return g;
+}
+function bacterium(col = '#b7e3a1') {   // friendly rod-shaped microbe (cartoon, not to scale) with eyes and a wavy tail
+  const g = new T.Group(), m = mat(col, { roughness: .35, clearcoat: .6, sheen: 1 }); g.body = mesh(new T.CapsuleGeometry(.16, .42, 10, 24), m, [0, 0, 0], g); g.body.rotation.z = Math.PI / 2;
+  for (const z of [-.06, .06]) { mesh(new T.SphereGeometry(.045, 16, 12), mat('#fff', { roughness: .2 }), [.27, .06, z + .1], g); mesh(new T.SphereGeometry(.024, 12, 8), mat('#2b2426', { roughness: .2 }), [.3, .065, z + .12], g); }
+  const c = new T.CatmullRomCurve3([...Array(8)].map((_, i) => new T.Vector3(-.36 - i * .07, .04 * Math.sin(i * 1.6), 0))); g.tail = mesh(new T.TubeGeometry(c, 30, .014, 8), m, [0, 0, 0], g); return g;
+}
+let KITCHEN = null;
+function kitchenRoom() {   // home kitchen: mint cabinets, subway tiles, window, hood, open shelf, plants, lamps
+  if (KITCHEN) return KITCHEN; const s = new T.Scene(); s.background = new T.Color('#e9efe9'); s.environment = env; s.environmentIntensity = .55; const M = (c, o) => mat(c, { roughness: .6, ...o }), bx = (w, h, d, m, p) => mesh(new T.BoxGeometry(w, h, d), m, p, s);
+  const mint = M('#8fcfb5'), cream = M('#fff6ea'), tile = M('#fbfbf7', { roughness: .3, clearcoat: .5 }), wd = M('#f3dcc4', { map: WOOD }), steel = M('#d9dde0', { metalness: .85, roughness: .25 }), pink = M('#eb9fa6'), green = M('#4f9a5a'), mango = M('#f2c23c'), dark = M('#4a3a33');
+  bx(30, 14, .3, M('#f4efe6'), [0, 7, -7]); bx(30, .1, 14, M('#cfa57d'), [0, -.05, 0]);
+  for (let i = 0; i < 44; i++) for (let j = 0; j < 7; j++) bx(.56, .26, .06, (i * 5 + j * 7) % 13 === 0 ? mint : tile, [-12.3 + i * .6 + (j % 2) * .3, 1.75 + j * .3, -6.8]);
+  bx(14, 1.5, 1.3, mint, [-1, .75, -5.6]); bx(14.2, .14, 1.45, cream, [-1, 1.57, -5.6]); for (let i = 0; i < 7; i++) { bx(.04, 1.2, .04, cream, [-7.4 + i * 2, .75, -4.93]); bx(.4, .05, .05, dark, [-7 + i * 2, 1.2, -4.9]); }
+  for (let i = 0; i < 4; i++) { bx(1.9, 1.7, .7, mint, [-6.6 + i * 2, 5.3, -6.4]); bx(.05, .4, .05, dark, [-5.8 + i * 2, 4.7, -6.03]); }
+  bx(2.2, .9, 1.1, steel, [1.9, 5.0, -6.2]); bx(.9, 1.8, .6, steel, [1.9, 6.3, -6.4]); bx(1.9, .08, 1, M('#2b2b2b'), [1.9, 1.66, -5.6]); for (const x of [1.45, 2.35]) mesh(new T.CylinderGeometry(.26, .26, .03, 24), M('#555'), [x, 1.71, -5.6], s);
+  mesh(new T.CylinderGeometry(.42, .38, .5, 30), steel, [1.5, 1.95, -5.6], s);   // pot
+  bx(2.6, 3.2, .1, new T.MeshBasicMaterial({ color: '#fff6dc' }), [5.6, 3.8, -6.7]); bx(.1, 3.2, .16, cream, [5.6, 3.8, -6.6]); bx(2.6, .1, .16, cream, [5.6, 3.8, -6.6]); bx(2.9, .14, .4, cream, [5.6, 2.15, -6.55]);
+  for (const [x, n] of [[4.8, 14], [6.3, 10]]) { mesh(new T.CylinderGeometry(.22, .17, .35, 20), pink, [x, 2.4, -6.45], s); for (let i = 0; i < n; i++) { const l = mesh(new T.SphereGeometry(.15, 10, 8), green, [x + (rnd(i + x) - .5) * .7, 2.7 + rnd(i + 9 + x) * .8, -6.45 + (rnd(i + 5) - .5) * .3], s); l.scale.set(.5 + rnd(i), 1.4, .4); l.rotation.z = (rnd(i + 2) - .5) * 2.4; } }
+  bx(4.2, .1, .5, wd, [-2.2, 3.95, -6.55]); for (let i = 0; i < 9; i++) { const m = [cream, pink, mango, M('#c6b3ec'), M('#ffb08a')][i % 5], h = .3 + .3 * rnd(i * 3); mesh(new T.CylinderGeometry(.16, .16, h, 18), m, [-3.9 + i * .42, 4.0 + h / 2, -6.5], s); }
+  const cb = bx(1.6, .08, 1, wd, [-3.6, 1.68, -5.5]); cb.rotation.y = .2; for (let i = 0; i < 4; i++) mesh(new T.SphereGeometry(.16, 18, 12), mango, [-4.1 + i * .33, 1.86, -5.4 + (i % 2) * .2], s);
+  mesh(lathe([[0, 0], [.5, 0], [.62, .3], [.6, .3], [.48, .03], [0, .03]], 40), M('#ffffff', { roughness: .2, side: T.DoubleSide }), [-.6, 1.64, -5.6], s); for (let i = 0; i < 6; i++) mesh(new T.SphereGeometry(.17, 18, 12), i % 2 ? M('#e0402f') : M('#9ccf55'), [-.85 + (i % 3) * .25, 1.9 + Math.floor(i / 3) * .15, -5.6 + (i % 2) * .15], s);
+  bx(.5, .8, .4, wd, [-5.6, 2.04, -5.8]); for (let i = 0; i < 4; i++) bx(.04, .4, .12, M('#2b2b2b'), [-5.75 + i * .1, 2.6, -5.8]);
+  const lamps = [-3.4, -.6, 2.6]; lamps.forEach((x, i) => { mesh(new T.CylinderGeometry(.015, .015, 2, 6), dark, [x, 8.2, -3.6], s); mesh(lathe([[.06, .5], [.14, .46], [.42, 0], [.39, 0]], 30), Object.assign((i % 2 ? pink : mint).clone(), { side: T.DoubleSide }), [x, 6.7, -3.6], s); const l = new T.PointLight('#ffd9a8', 8, 0, 1.7); l.position.set(x, 6.6, -3.5); s.add(l); });
+  const sun = new T.DirectionalLight('#fff4de', 1.7); sun.position.set(6, 7, 4); s.add(sun);
+  return (KITCHEN = backdrop(s, [...lamps.map((x) => [x, 6.72, -3.5, 44, '#ffe0b0']), [5.0, 4.6, -6.6, 34, '#fff3d6'], [6.2, 3.2, -6.6, 30, '#fff3d6'], [5.4, 2.6, -6.6, 24, '#fff0cc']]));
+}
+const kitchen = (o) => place(kitchenRoom(), { far: '#e6dccb', ...o });
+
+export { stream, makeLabel, dressingBottle, labelY, magnifier, saladBowl, vial, bacterium, kitchen, kitchenRoom, PAL, cafe, place, backdrop, WOOD, T, W, H, PINK, DEEP, INK, RED, B, data, font, cl, io, out, back, P, mix, rnd, R, mat, canvasTex, mesh, lathe, smooth, set, contact, mug, coffee, LW, LH, RB, LAB, FX, BX, drawLabel, bottle, face, glassMat, text3, outC, G, rr, pill, captions, cam, shoot, proj, RoundedBoxGeometry };
